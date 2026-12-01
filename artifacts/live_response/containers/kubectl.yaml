@@ -1,0 +1,99 @@
+version: 1.0
+condition: command_exists "kubectl"
+output_directory: /live_response/containers/kubectl
+artifacts:
+  -
+    description: Display the Kubernetes client and server versions.
+    supported_os: [linux]
+    collector: command
+    command: kubectl version --request-timeout=30s
+    output_file: kubectl_version.txt
+  -
+    description: List all nodes of the Kubernetes cluster.
+    supported_os: [linux]
+    collector: command
+    command: kubectl get nodes -o wide --request-timeout=30s
+    output_file: kubectl_get_nodes.txt
+  -
+    description: List all namespaces.
+    supported_os: [linux]
+    collector: command
+    command: kubectl get namespaces --request-timeout=30s
+    output_file: kubectl_get_namespaces.txt
+  -
+    description: List all pods of all namespaces.
+    supported_os: [linux]
+    collector: command
+    command: kubectl get pods --all-namespaces -o wide --request-timeout=30s
+    output_file: kubectl_get_pods.txt
+  -
+    description: Display the full specification of all pods, which shows privileged containers, host namespaces and hostPath volumes used to escape to the host, and the commands they run.
+    supported_os: [linux]
+    collector: command
+    command: kubectl get pods --all-namespaces -o yaml --request-timeout=30s
+    output_file: kubectl_get_pods_-o_yaml.txt
+    compress_output_file: true
+  -
+    description: List all workloads (daemonsets, deployments, statefulsets, replicasets, cronjobs and jobs) of all namespaces.
+    supported_os: [linux]
+    collector: command
+    command: kubectl get daemonsets,deployments,statefulsets,replicasets,cronjobs,jobs --all-namespaces -o wide --request-timeout=30s
+    output_file: kubectl_get_workloads.txt
+  -
+    description: Display the full specification of all daemonsets, cronjobs and jobs, which are commonly used to run malicious containers on every node or on a schedule.
+    supported_os: [linux]
+    collector: command
+    command: kubectl get daemonsets,cronjobs,jobs --all-namespaces -o yaml --request-timeout=30s
+    output_file: kubectl_get_daemonsets_cronjobs_jobs_-o_yaml.txt
+    compress_output_file: true
+  -
+    description: List all services and ingresses of all namespaces.
+    supported_os: [linux]
+    collector: command
+    command: kubectl get services,ingresses --all-namespaces -o wide --request-timeout=30s
+    output_file: kubectl_get_services_ingresses.txt
+  -
+    description: List all service accounts, roles and role bindings of all namespaces.
+    supported_os: [linux]
+    collector: command
+    command: kubectl get serviceaccounts,roles,rolebindings --all-namespaces -o wide --request-timeout=30s
+    output_file: kubectl_get_serviceaccounts_roles_rolebindings.txt
+  -
+    description: List all cluster roles and cluster role bindings. A new binding to cluster-admin is a common way to keep privileged access to the cluster.
+    supported_os: [linux]
+    collector: command
+    command: kubectl get clusterroles,clusterrolebindings -o wide --request-timeout=30s
+    output_file: kubectl_get_clusterroles_clusterrolebindings.txt
+  -
+    description: Display the full specification of all cluster role bindings.
+    supported_os: [linux]
+    collector: command
+    command: kubectl get clusterrolebindings -o yaml --request-timeout=30s
+    output_file: kubectl_get_clusterrolebindings_-o_yaml.txt
+    compress_output_file: true
+  -
+    description: Display the mutating and validating admission webhooks, which can be abused to inject malicious containers into every new pod.
+    supported_os: [linux]
+    collector: command
+    command: kubectl get mutatingwebhookconfigurations,validatingwebhookconfigurations -o yaml --request-timeout=30s
+    output_file: kubectl_get_admission_webhooks_-o_yaml.txt
+  -
+    description: List the recent events of all namespaces.
+    supported_os: [linux]
+    collector: command
+    command: kubectl get events --all-namespaces --sort-by=.metadata.creationTimestamp --request-timeout=30s
+    output_file: kubectl_get_events.txt
+  -
+    description: Display the clusters, users and contexts of each user's kubeconfig file. Certificates, keys and tokens are omitted from the output.
+    supported_os: [linux]
+    collector: command
+    foreach: ls %user_home%/.kube/config
+    command: kubectl config view --kubeconfig "%line%"
+    output_directory: /live_response/containers/kubectl/%user%
+    output_file: kubectl_config_view.txt
+
+# References:
+# https://attack.mitre.org/techniques/T1610/
+# https://attack.mitre.org/techniques/T1611/
+# https://attack.mitre.org/techniques/T1053/007/
+# https://attack.mitre.org/techniques/T1098/

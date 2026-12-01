@@ -1,0 +1,23 @@
+version: 1.0
+artifacts:
+  -
+    description: Hash the files in the EFI System Partition (ESP), such as boot loaders and shims, to detect a modified or rogue boot loader (bootkit).
+    supported_os: [linux]
+    collector: hash
+    path: /boot/efi /efi /boot/EFI
+    file_type: [f]
+    ignore_date_range: true
+    output_directory: /files/system
+    output_file: efi_system_partition
+  -
+    description: Collect the files in the EFI System Partition (ESP), such as boot loaders, shims and their configuration files.
+    supported_os: [linux]
+    collector: file
+    path: /boot/efi /efi /boot/EFI
+    file_type: [f]
+    max_file_size: 52428800 # 50MB
+    ignore_date_range: true
+
+# References:
+# https://attack.mitre.org/techniques/T1542/003/
+# https://www.welivesecurity.com/en/eset-research/bootkitty-analyzing-first-uefi-bootkit-linux/

@@ -1,0 +1,13 @@
+version: 1.0
+condition: command_exists "security"
+output_directory: /live_response/system
+artifacts:
+  -
+    description: Display the authorization rule used at the login window. A third-party mechanism in this rule (other than builtin, loginwindow and similar Apple mechanisms) loads an authorization plugin that can capture the user's password at login.
+    supported_os: [macos]
+    collector: command
+    command: security authorizationdb read system.login.console
+    output_file: security_authorizationdb_read_system.login.console.txt
+
+# References:
+# https://attack.mitre.org/techniques/T1547/002/

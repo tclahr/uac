@@ -1,0 +1,13 @@
+version: 1.0
+condition: command_exists "spctl"
+output_directory: /live_response/system
+artifacts:
+  -
+    description: Display the Gatekeeper status. A disabled Gatekeeper allows unsigned and unnotarized applications to run.
+    supported_os: [macos]
+    collector: command
+    command: spctl --status
+    output_file: spctl_--status.txt
+
+# References:
+# https://attack.mitre.org/techniques/T1553/001/

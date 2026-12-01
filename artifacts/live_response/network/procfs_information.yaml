@@ -1,4 +1,4 @@
-version: 1.0
+version: 1.1
 output_directory: /live_response/network
 artifacts:
   -
@@ -25,3 +25,41 @@ artifacts:
     collector: command
     command: cat /proc/net/udp6
     output_file: proc_net_udp6.txt
+  -
+    description: Collect the network namespace of each running process. Used to map each PID to the network namespace whose sockets are collected below.
+    supported_os: [linux]
+    collector: command
+    command: ls -l /proc/[0-9]*/ns/net
+    output_file: ls_-l_proc_pid_ns_net.txt
+  -
+    description: Display TCP network details from /proc/<pid>/net for one process of each distinct network namespace (e.g. containers), as /proc/net only shows the namespace UAC is running in.
+    supported_os: [linux]
+    collector: command
+    foreach: ls -l /proc/[0-9]*/ns/net 2>/dev/null | awk '$NF ~ /^net:/ && !seen[$NF]++ {split($(NF-2), p, "/"); print p[3]}'
+    command: cat /proc/%line%/net/tcp
+    output_directory: /live_response/network/netns/%line%
+    output_file: tcp.txt
+  -
+    description: Display TCP (IPv6) network details from /proc/<pid>/net for one process of each distinct network namespace (e.g. containers), as /proc/net only shows the namespace UAC is running in.
+    supported_os: [linux]
+    collector: command
+    foreach: ls -l /proc/[0-9]*/ns/net 2>/dev/null | awk '$NF ~ /^net:/ && !seen[$NF]++ {split($(NF-2), p, "/"); print p[3]}'
+    command: cat /proc/%line%/net/tcp6
+    output_directory: /live_response/network/netns/%line%
+    output_file: tcp6.txt
+  -
+    description: Display UDP network details from /proc/<pid>/net for one process of each distinct network namespace (e.g. containers), as /proc/net only shows the namespace UAC is running in.
+    supported_os: [linux]
+    collector: command
+    foreach: ls -l /proc/[0-9]*/ns/net 2>/dev/null | awk '$NF ~ /^net:/ && !seen[$NF]++ {split($(NF-2), p, "/"); print p[3]}'
+    command: cat /proc/%line%/net/udp
+    output_directory: /live_response/network/netns/%line%
+    output_file: udp.txt
+  -
+    description: Display UDP (IPv6) network details from /proc/<pid>/net for one process of each distinct network namespace (e.g. containers), as /proc/net only shows the namespace UAC is running in.
+    supported_os: [linux]
+    collector: command
+    foreach: ls -l /proc/[0-9]*/ns/net 2>/dev/null | awk '$NF ~ /^net:/ && !seen[$NF]++ {split($(NF-2), p, "/"); print p[3]}'
+    command: cat /proc/%line%/net/udp6
+    output_directory: /live_response/network/netns/%line%
+    output_file: udp6.txt

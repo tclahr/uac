@@ -1,0 +1,38 @@
+version: 1.0
+artifacts:
+  -
+    description: Collect Wazuh and OSSEC agent and manager logs (ossec.log, active-responses.log and alerts). The event archives are not collected.
+    supported_os: [aix, freebsd, linux, netbsd, openbsd, solaris]
+    collector: file
+    path: /var/ossec/logs
+    exclude_path_pattern: ["*/ossec/logs/archives"]
+    file_type: [f]
+  -
+    description: Collect Wazuh and OSSEC configuration files. The agent key file (client.keys) is not collected.
+    supported_os: [aix, freebsd, linux, netbsd, openbsd, solaris]
+    collector: file
+    path: /var/ossec/etc
+    name_pattern: ["*.conf", "*.xml"]
+    exclude_name_pattern: ["client.keys", "*.key", "*.pem"]
+    file_type: [f]
+    ignore_date_range: true
+  -
+    description: Collect Wazuh agent logs (ossec.log and active-responses.log).
+    supported_os: [macos]
+    collector: file
+    path: /Library/Ossec/logs
+    exclude_path_pattern: ["*/Ossec/logs/archives"]
+    file_type: [f]
+  -
+    description: Collect Wazuh agent configuration files. The agent key file (client.keys) is not collected.
+    supported_os: [macos]
+    collector: file
+    path: /Library/Ossec/etc
+    name_pattern: ["*.conf", "*.xml"]
+    exclude_name_pattern: ["client.keys", "*.key", "*.pem"]
+    file_type: [f]
+    ignore_date_range: true
+
+# References:
+# https://attack.mitre.org/techniques/T1562/001/
+# https://documentation.wazuh.com/current/user-manual/reference/ossec-conf/index.html

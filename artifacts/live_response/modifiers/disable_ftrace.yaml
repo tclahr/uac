@@ -1,4 +1,4 @@
-version: 1.0
+version: 1.1
 modifier: true
 output_directory: /live_response/modifiers
 artifacts:
@@ -8,6 +8,13 @@ artifacts:
     collector: command
     command: sysctl -a
     output_file: sysctl_-a.txt
+  -
+    description: Display the kernel functions that have ftrace callbacks attached before changing the system state, as disabling ftrace detaches the callbacks of LKM rootkits.
+    supported_os: [linux]
+    collector: command
+    foreach: for dir in /sys/kernel/tracing /sys/kernel/debug/tracing; do if [ -f "${dir}/enabled_functions" ]; then echo "${dir}"; break; fi; done
+    command: cat "%line%/enabled_functions"
+    output_file: ftrace_enabled_functions.txt
   -
     description: Disable ftrace to prevent syscall hooking by LKM rootkits.
     supported_os: [linux]

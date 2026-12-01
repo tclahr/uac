@@ -1,0 +1,27 @@
+version: 1.0
+output_directory: /live_response/network
+artifacts:
+  -
+    description: Collect the IPv4 and IPv6 connection tracking table. It lists recent connections that are already closed, or that do not have a socket on this host (e.g. forwarded or NATed traffic), such as short-lived C2 beacons.
+    supported_os: [linux]
+    collector: command
+    condition: command_exists "conntrack"
+    command: conntrack -L -o extended
+    output_file: conntrack_-L_-o_extended.txt
+  -
+    description: Collect the IPv4 and IPv6 connection tracking table from /proc. Not available on kernels built without NF_CONNTRACK_PROCFS.
+    supported_os: [linux]
+    collector: command
+    command: cat /proc/net/nf_conntrack
+    output_file: proc_net_nf_conntrack.txt
+  -
+    description: Collect the IPv4 connection tracking table from /proc, on older kernels (e.g. 2.6.18) that do not provide /proc/net/nf_conntrack.
+    supported_os: [linux]
+    collector: command
+    condition: ! ls /proc/net/nf_conntrack
+    command: cat /proc/net/ip_conntrack
+    output_file: proc_net_ip_conntrack.txt
+
+# References:
+# https://attack.mitre.org/techniques/T1071/
+# https://conntrack-tools.netfilter.org/manual.html

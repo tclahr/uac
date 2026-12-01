@@ -1,0 +1,11 @@
+version: 1.0
+artifacts:
+  -
+    description: Collect the Event Monitor daemon (emond) clients directory. emond only runs the rules in /private/etc/emond.d/rules (collected by files/system/etc.yaml) when a file exists in this directory (macOS 12 or earlier).
+    supported_os: [macos]
+    collector: file
+    path: /private/var/db/emondClients
+    ignore_date_range: true
+
+# References:
+# https://attack.mitre.org/techniques/T1546/014/

@@ -1,0 +1,13 @@
+version: 1.0
+condition: command_exists "wg"
+output_directory: /live_response/network
+artifacts:
+  -
+    description: Collect the configuration and status of all WireGuard interfaces, including the peers, their endpoints and the time of the latest handshake. The private keys are not shown.
+    supported_os: [freebsd, linux, macos, netbsd, openbsd]
+    collector: command
+    command: wg show all
+    output_file: wg_show_all.txt
+
+# References:
+# https://attack.mitre.org/techniques/T1572/

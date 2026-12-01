@@ -1,4 +1,4 @@
-version: 1.0
+version: 1.1
 condition: command_exists "rmsock"
 output_directory: /live_response/network
 artifacts:
@@ -10,3 +10,11 @@ artifacts:
     foreach: netstat -Aan | awk '$2 ~ /tcp/ {print $1}'
     command: rmsock "%line%" tcpcb 2>/dev/null | awk -v pcb="%line%" '{print "PCB/ADDR:" pcb " " $0}'
     output_file: rmsock_tcpcb.txt
+  -
+    description: Identify process ownership for UDP network connections. Used to associate PIDs with network activity on AIX systems where lsof is unavailable.
+    supported_os: [aix]
+    collector: command
+    condition: command_exists "netstat"
+    foreach: netstat -Aan | awk '$2 ~ /udp/ {print $1}'
+    command: rmsock "%line%" inpcb 2>/dev/null | awk -v pcb="%line%" '{print "PCB/ADDR:" pcb " " $0}'
+    output_file: rmsock_inpcb.txt

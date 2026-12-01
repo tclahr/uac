@@ -1,0 +1,7 @@
+version: 1.0
+artifacts:
+  -
+    description: Collect SSH client config files. They show the hosts the user connects to and can be abused to run commands (ProxyCommand, LocalCommand) or to load a malicious PKCS#11 provider.
+    supported_os: [all]
+    collector: file
+    path: %user_home%/.ssh/config

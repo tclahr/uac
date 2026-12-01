@@ -1,0 +1,31 @@
+version: 1.0
+artifacts:
+  -
+    description: Collect NoMachine server logs and configuration files. The server logs record the incoming connections and their source IP addresses.
+    supported_os: [linux]
+    collector: file
+    path: /usr/NX/var/log /usr/NX/etc
+    name_pattern: ["*.log", "*.cfg"]
+    file_type: [f]
+    max_file_size: 104857600 # 100MB
+  -
+    description: Collect NoMachine server logs. The server logs record the incoming connections and their source IP addresses.
+    supported_os: [macos]
+    collector: file
+    path: /Library/"Application Support"/NoMachine/var/log
+    name_pattern: ["*.log"]
+    file_type: [f]
+    max_file_size: 104857600 # 100MB
+  -
+    description: Collect NoMachine user configuration files.
+    supported_os: [linux, macos]
+    collector: file
+    path: %user_home%/.nx/config
+    name_pattern: ["*.cfg"]
+    file_type: [f]
+    ignore_date_range: true
+    exclude_nologin_users: true
+
+# References:
+# https://attack.mitre.org/techniques/T1219/002/
+# https://kb.nomachine.com/DT11R00180

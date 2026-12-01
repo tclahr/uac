@@ -1,4 +1,4 @@
-version: 2.0
+version: 2.1
 condition: command_exists "procstat"
 artifacts:
   -
@@ -31,6 +31,15 @@ artifacts:
     collector: command
     foreach: ps -axo pid | sed -e 's:^  *::' | grep ^[0-9]
     command: procstat files %line%
+    output_directory: /live_response/process/proc/%line%
+    output_file: files.txt
+  -
+    # older procstat versions (e.g. FreeBSD 8 based NetScaler) only support the flag syntax
+    description: Collect file descriptor information for a process.
+    supported_os: [netscaler]
+    collector: command
+    foreach: ps -axo pid | sed -e 's:^  *::' | grep ^[0-9]
+    command: procstat -f %line%
     output_directory: /live_response/process/proc/%line%
     output_file: files.txt
   -

@@ -1,0 +1,35 @@
+version: 1.0
+artifacts:
+  -
+    description: Collect kubelet configuration files. A modified staticPodPath, or anonymous authentication enabled, can be used to run containers or to keep access to the node.
+    supported_os: [linux]
+    collector: file
+    path: /var/lib/kubelet/config.yaml /var/lib/kubelet/kubeadm-flags.env
+    ignore_date_range: true
+  -
+    description: Collect K3s and RKE2 auto-deploying manifests. Every manifest in these directories is applied to the cluster at startup and on change, a persistence mechanism.
+    supported_os: [linux]
+    collector: file
+    path: /var/lib/rancher/k3s/server/manifests /var/lib/rancher/rke2/server/manifests
+    file_type: [f]
+    ignore_date_range: true
+  -
+    description: Collect K3s and RKE2 static pod manifests. The kubelet runs every pod defined in these directories, even if it is not registered in the cluster.
+    supported_os: [linux]
+    collector: file
+    path: /var/lib/rancher/k3s/agent/pod-manifests /var/lib/rancher/rke2/agent/pod-manifests
+    file_type: [f]
+    ignore_date_range: true
+  -
+    description: Collect K3s and RKE2 agent configuration files (kubelet, containerd, CNI and private registries).
+    supported_os: [linux]
+    collector: file
+    path: /var/lib/rancher/k3s/agent/etc /var/lib/rancher/rke2/agent/etc
+    exclude_name_pattern: ["*.key"]
+    file_type: [f]
+    ignore_date_range: true
+
+# References:
+# https://attack.mitre.org/techniques/T1610/
+# https://attack.mitre.org/techniques/T1053/007/
+# https://docs.k3s.io/installation/packaged-components#auto-deploying-manifests-addons

@@ -1,0 +1,22 @@
+version: 1.0
+artifacts:
+  -
+    description: Collect AppleScript scripting additions. A scripting addition is loaded by applications that run AppleScript and can be abused for code injection and persistence.
+    supported_os: [macos]
+    collector: file
+    path: /Library/ScriptingAdditions
+    file_type: [f, l]
+    max_file_size: 52428800 # 50MB
+    ignore_date_range: true
+  -
+    description: Collect AppleScript scripting additions installed by the user.
+    supported_os: [macos]
+    collector: file
+    path: %user_home%/Library/ScriptingAdditions
+    file_type: [f, l]
+    max_file_size: 52428800 # 50MB
+    ignore_date_range: true
+    exclude_nologin_users: true
+
+# References:
+# https://attack.mitre.org/techniques/T1059/002/

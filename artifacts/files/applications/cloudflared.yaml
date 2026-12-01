@@ -1,0 +1,48 @@
+version: 1.0
+artifacts:
+  -
+    description: Collect Cloudflare Tunnel (cloudflared) configuration files, which define the tunnel ID and the local services exposed through it. The account certificate (cert.pem) and the tunnel credentials files are not collected.
+    supported_os: [all]
+    collector: file
+    path: %user_home%/.cloudflared %user_home%/.cloudflare-warp %user_home%/cloudflare-warp
+    name_pattern: ["*.yml", "*.yaml", "*.log"]
+    file_type: [f]
+    max_file_size: 104857600 # 100MB
+    ignore_date_range: true
+  -
+    description: List the files in the cloudflared directories. Tunnel credentials files are named after the tunnel ID (<tunnel-UUID>.json).
+    supported_os: [all]
+    collector: find
+    path: %user_home%/.cloudflared %user_home%/.cloudflare-warp %user_home%/cloudflare-warp
+    ignore_date_range: true
+    output_directory: /files/applications/cloudflared
+    output_file: cloudflared_files.txt
+  -
+    description: List the files in the cloudflared system directories. Tunnel credentials files are named after the tunnel ID (<tunnel-UUID>.json).
+    supported_os: [all]
+    collector: find
+    path: /etc/cloudflared /usr/local/etc/cloudflared
+    ignore_date_range: true
+    output_directory: /files/applications/cloudflared
+    output_file: cloudflared_files.txt
+  -
+    description: Collect cloudflared service logs.
+    supported_os: [macos]
+    collector: file
+    path: /Library/Logs
+    name_pattern: ["com.cloudflare.cloudflared*.log"]
+    file_type: [f]
+    max_depth: 1
+  -
+    description: Collect cloudflared service logs.
+    supported_os: [macos]
+    collector: file
+    path: %user_home%/Library/Logs
+    name_pattern: ["com.cloudflare.cloudflared*.log"]
+    file_type: [f]
+    max_depth: 1
+    exclude_nologin_users: true
+
+# References:
+# https://attack.mitre.org/techniques/T1572/
+# https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/configure-tunnels/local-management/
