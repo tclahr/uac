@@ -1,0 +1,22 @@
+version: 1.0
+artifacts:
+  -
+    description: Collect the Background Task Management (BTM) database files, which record the login items, launch agents and launch daemons registered on the system (macOS 13 or later).
+    supported_os: [macos]
+    collector: file
+    path: /private/var/db/com.apple.backgroundtaskmanagement
+    name_pattern: ["*.btm"]
+    file_type: [f]
+    ignore_date_range: true
+  -
+    description: Collect the per-user background items database files, which record the login items (macOS 12 or earlier).
+    supported_os: [macos]
+    collector: file
+    path: %user_home%/Library/"Application Support"/com.apple.backgroundtaskmanagementagent
+    name_pattern: ["*.btm"]
+    file_type: [f]
+    ignore_date_range: true
+    exclude_nologin_users: true
+
+# References:
+# https://attack.mitre.org/techniques/T1547/015/

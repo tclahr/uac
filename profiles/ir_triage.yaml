@@ -27,17 +27,41 @@ artifacts:
   - !live_response/logs/*
   - chkrootkit/*
   - hash_executables/hash_executables.yaml
+  - hash_executables/pam_nss_modules.yaml
   - system/bodyfile2filelists.yaml
   - system/*
   - ssh/*
   - packages/*
   - osquery/osquery.yaml
   - !files/applications/ai_tools/*
+  - files/applications/anydesk.yaml
+  - files/applications/atftp.yaml
+  - files/applications/cloudflared.yaml
   - files/applications/git.yaml
   - files/applications/lesshst.yaml
+  - files/applications/meshagent.yaml
+  - files/applications/mongodb.yaml
+  - files/applications/mysql.yaml
   - files/applications/nano.yaml
+  - files/applications/ngrok.yaml
+  - files/applications/nodejs.yaml
+  - files/applications/nomachine.yaml
+  - files/applications/php.yaml
+  - files/applications/postgresql.yaml
+  - files/applications/python.yaml
+  - files/applications/rclone.yaml
+  - files/applications/redis.yaml
+  - files/applications/ruby.yaml
+  - files/applications/rustdesk.yaml
+  - files/applications/screenconnect.yaml
+  - files/applications/splashtop.yaml
+  - files/applications/sqlite.yaml
+  - files/applications/teamviewer.yaml
   - files/applications/viminfo.yaml
+  - files/applications/vnc.yaml
+  - files/applications/vscode.yaml
   - files/applications/wget.yaml
+  - files/applications/zerotier.yaml
   - files/logs/*
   - files/packages/*
   - files/shell/*

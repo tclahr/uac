@@ -1,0 +1,14 @@
+version: 1.0
+condition: command_exists "systemextensionsctl"
+output_directory: /live_response/system
+artifacts:
+  -
+    description: List the system extensions (endpoint security, network and driver extensions), their team ID, bundle ID and state (macOS 10.15 or later).
+    supported_os: [macos]
+    collector: command
+    command: systemextensionsctl list
+    output_file: systemextensionsctl_list.txt
+
+# References:
+# https://attack.mitre.org/techniques/T1547/006/
+# https://attack.mitre.org/techniques/T1562/001/

@@ -1,0 +1,20 @@
+version: 1.0
+condition: command_exists "getent"
+output_directory: /live_response/system
+artifacts:
+  -
+    description: Display the user accounts from all sources configured in nsswitch.conf (local files, LDAP, SSSD, NIS, systemd-userdb), including the ones that are not in /etc/passwd. The password field is replaced by "x", as getent returns the password hashes on some systems (e.g. BSD when run as root, NIS maps).
+    supported_os: [freebsd, linux, netbsd, openbsd, solaris]
+    collector: command
+    command: getent passwd | awk -F ":" 'BEGIN { OFS = ":" } { $2 = "x"; print }'
+    output_file: getent_passwd.txt
+  -
+    description: Display the groups from all sources configured in nsswitch.conf (local files, LDAP, SSSD, NIS, systemd-userdb), including the ones that are not in /etc/group. The password field is replaced by "x".
+    supported_os: [freebsd, linux, netbsd, openbsd, solaris]
+    collector: command
+    command: getent group | awk -F ":" 'BEGIN { OFS = ":" } { $2 = "x"; print }'
+    output_file: getent_group.txt
+
+# References:
+# https://attack.mitre.org/techniques/T1078/003/
+# https://attack.mitre.org/techniques/T1136/

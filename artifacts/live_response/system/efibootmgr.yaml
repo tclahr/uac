@@ -1,0 +1,13 @@
+version: 1.0
+condition: command_exists "efibootmgr"
+output_directory: /live_response/system
+artifacts:
+  -
+    description: Display the UEFI boot manager variables, including the boot order and the device path of each boot loader, to detect a hijacked boot order or a rogue boot loader (bootkit).
+    supported_os: [linux]
+    collector: command
+    command: efibootmgr -v
+    output_file: efibootmgr_-v.txt
+
+# References:
+# https://attack.mitre.org/techniques/T1542/003/

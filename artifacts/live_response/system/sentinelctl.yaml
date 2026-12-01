@@ -1,0 +1,37 @@
+version: 1.0
+condition: ls /opt/sentinelone/bin/sentinelctl || ls /usr/local/bin/sentinelctl
+output_directory: /live_response/system
+artifacts:
+  -
+    description: Display the SentinelOne agent version.
+    supported_os: [linux]
+    collector: command
+    command: /opt/sentinelone/bin/sentinelctl version
+    output_file: sentinelctl_version.txt
+  -
+    description: Display the SentinelOne agent status (agent running, protection enabled), to detect tampering.
+    supported_os: [linux]
+    collector: command
+    command: /opt/sentinelone/bin/sentinelctl control status
+    output_file: sentinelctl_control_status.txt
+  -
+    description: Display the SentinelOne agent management status (connectivity to the management console).
+    supported_os: [linux]
+    collector: command
+    command: /opt/sentinelone/bin/sentinelctl management status
+    output_file: sentinelctl_management_status.txt
+  -
+    description: Display the SentinelOne agent version.
+    supported_os: [macos]
+    collector: command
+    command: /usr/local/bin/sentinelctl version
+    output_file: sentinelctl_version.txt
+  -
+    description: Display the SentinelOne agent status (agent running, protection enabled), to detect tampering.
+    supported_os: [macos]
+    collector: command
+    command: /usr/local/bin/sentinelctl status
+    output_file: sentinelctl_status.txt
+
+# References:
+# https://attack.mitre.org/techniques/T1562/001/

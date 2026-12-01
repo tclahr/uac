@@ -1,0 +1,10 @@
+version: 1.0
+artifacts:
+  -
+    description: Collect environment files. If PermitUserEnvironment is enabled in sshd, the variables defined in ~/.ssh/environment (e.g. LD_PRELOAD) are set for every SSH login of the user.
+    supported_os: [all]
+    collector: file
+    path: %user_home%/.ssh/environment
+
+# References:
+# https://attack.mitre.org/techniques/T1546/

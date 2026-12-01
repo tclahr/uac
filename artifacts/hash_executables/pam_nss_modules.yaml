@@ -1,0 +1,17 @@
+version: 1.0
+output_directory: /hash_executables
+artifacts:
+  -
+    description: Hash PAM modules and NSS libraries. A backdoored PAM module (e.g. a modified pam_unix.so) can accept a hardcoded password or log credentials, and a malicious NSS library can inject accounts. PAM modules are usually not executable, so they are not hashed by hash_executables.yaml.
+    supported_os: [esxi, freebsd, linux, macos, netbsd, netscaler, solaris]
+    collector: hash
+    path: /lib /lib32 /lib64 /usr/lib /usr/lib32 /usr/lib64 /usr/local/lib
+    name_pattern: ["pam_*.so*", "libnss_*.so*", "nss_*.so*"]
+    file_type: [f]
+    max_depth: 3
+    ignore_date_range: true
+    output_file: hash_pam_nss_modules
+
+# References:
+# https://attack.mitre.org/techniques/T1556/003/
+# https://attack.mitre.org/techniques/T1574/

@@ -1,4 +1,4 @@
-version: 3.1
+version: 3.2
 condition: command_exists "netstat"
 output_directory: /live_response/network
 artifacts:
@@ -58,7 +58,7 @@ artifacts:
     output_file: netstat_-v.txt
   -
     description: Collect both listening and non-listening (for TCP this means established connections) sockets with numerical addresses instead of trying to determine symbolic host, port or user names, and show the PID and name of the program to which each socket belongs.
-    supported_os: [linux, solaris]
+    supported_os: [linux]
     collector: command
     command: netstat -anp
     output_file: netstat_-anp.txt
@@ -68,3 +68,21 @@ artifacts:
     collector: command
     command: netstat -lpeanut
     output_file: netstat_-lpeanut.txt
+  -
+    description: Collect both listening and non-listening (for TCP this means established connections) sockets with numerical addresses instead of trying to determine symbolic host, port or user names, and show the user, PID and name of the program to which each socket belongs (Solaris 11.2 or later).
+    supported_os: [solaris]
+    collector: command
+    command: netstat -aun
+    output_file: netstat_-aun.txt
+  -
+    description: Collect both listening and non-listening (for TCP this means established connections) TCP protocol sockets with numerical addresses instead of trying to determine symbolic host, port or user names, including the PID of the process to which each socket belongs.
+    supported_os: [macos]
+    collector: command
+    command: netstat -anv -p tcp
+    output_file: netstat_-anv_-p_tcp.txt
+  -
+    description: Collect both listening and non-listening UDP protocol sockets with numerical addresses instead of trying to determine symbolic host, port or user names, including the PID of the process to which each socket belongs.
+    supported_os: [macos]
+    collector: command
+    command: netstat -anv -p udp
+    output_file: netstat_-anv_-p_udp.txt

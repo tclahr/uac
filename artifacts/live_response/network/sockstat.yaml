@@ -1,10 +1,25 @@
-version: 2.0
+version: 2.1
 condition: command_exists "sockstat"
 output_directory: /live_response/network
 artifacts:
   -
     description: Collect the list of open sockets.
-    supported_os: [freebsd]
+    supported_os: [freebsd, netscaler]
     collector: command
+    condition: sockstat -w
     command: sockstat -w
     output_file: sockstat_-w.txt
+  -
+    # older sockstat versions (e.g. FreeBSD 8 based NetScaler) do not support -w
+    description: Collect the list of open sockets.
+    supported_os: [freebsd, netscaler]
+    collector: command
+    condition: ! sockstat -w
+    command: sockstat
+    output_file: sockstat.txt
+  -
+    description: Collect the list of open sockets with numerical addresses and ports.
+    supported_os: [netbsd]
+    collector: command
+    command: sockstat -n
+    output_file: sockstat_-n.txt

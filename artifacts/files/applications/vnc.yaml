@@ -1,0 +1,16 @@
+version: 1.0
+artifacts:
+  -
+    description: Collect VNC server user files (logs, startup scripts and configuration). The xstartup script runs at the start of each VNC session and can be abused for persistence. The VNC password file is not collected.
+    supported_os: [all]
+    collector: file
+    path: %user_home%/.vnc %user_home%/.config/tigervnc %user_home%/.local/state/tigervnc
+    exclude_name_pattern: ["passwd", "*.pid"]
+    file_type: [f]
+    max_file_size: 104857600 # 100MB
+    ignore_date_range: true
+    exclude_nologin_users: true
+
+# References:
+# https://attack.mitre.org/techniques/T1021/005/
+# https://attack.mitre.org/techniques/T1219/002/

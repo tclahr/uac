@@ -1,7 +1,22 @@
-version: 1.1
+version: 1.2
 artifacts:
   -
     description: Collect python history files.
     supported_os: [all]
     collector: file
     path: %user_home%/.python_history
+  -
+    description: Collect Python startup hooks. Lines starting with "import" in .pth files located in site-packages directories, and the sitecustomize.py and usercustomize.py modules, are executed every time the Python interpreter starts, and can be abused for persistence.
+    supported_os: [all]
+    collector: file
+    path: /
+    path_pattern: ["*/lib/python*/*", "*/lib64/python*/*", "*/site-packages/*", "*/dist-packages/*"]
+    name_pattern: ["*.pth", "sitecustomize.py", "usercustomize.py"]
+    exclude_path_pattern: ["/dev", "/proc", "/run", "/sys", "/vmfs"]
+    file_type: [f, l]
+    max_file_size: 1048576 # 1MB
+    ignore_date_range: true
+
+# References:
+# https://attack.mitre.org/techniques/T1546/018/
+# https://docs.python.org/3/library/site.html

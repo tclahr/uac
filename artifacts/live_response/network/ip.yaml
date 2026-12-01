@@ -1,4 +1,4 @@
-version: 2.0
+version: 2.1
 condition: command_exists "ip"
 output_directory: /live_response/network
 artifacts:
@@ -9,9 +9,18 @@ artifacts:
     command: ip addr show
     output_file: ip_addr_show.txt
   -
+    description: Collect detailed information about network devices, including the local and remote endpoints of tunnel devices (e.g. GRE, VXLAN, IPIP, WireGuard).
+    supported_os: [linux]
+    collector: command
+    condition: ip -d link show
+    command: ip -d link show
+    output_file: ip_-d_link_show.txt
+  -
+    # BusyBox ip and older iproute2 versions (e.g. CentOS 5) do not support -d
     description: Collect information about network devices.
     supported_os: [linux]
     collector: command
+    condition: ! ip -d link show
     command: ip link show
     output_file: ip_link_show.txt
   -
@@ -21,8 +30,42 @@ artifacts:
     command: ip neighbor show
     output_file: ip_neighbor_show.txt
   -
-    description: Collect the kernel routing tables.
+    description: Collect all IPv4 routing tables, including the local table and custom tables used by policy routing rules.
     supported_os: [linux]
     collector: command
-    command: ip route show
-    output_file: ip_route_show.txt
+    command: ip route show table all
+    output_file: ip_route_show_table_all.txt
+  -
+    description: Collect all IPv6 routing tables, including the local table and custom tables used by policy routing rules.
+    supported_os: [linux]
+    collector: command
+    command: ip -6 route show table all
+    output_file: ip_-6_route_show_table_all.txt
+  -
+    description: Collect the IPv4 policy routing rules, which can be used to divert traffic to a custom routing table.
+    supported_os: [linux]
+    collector: command
+    command: ip rule show
+    output_file: ip_rule_show.txt
+  -
+    description: Collect the IPv6 policy routing rules, which can be used to divert traffic to a custom routing table.
+    supported_os: [linux]
+    collector: command
+    command: ip -6 rule show
+    output_file: ip_-6_rule_show.txt
+  -
+    description: Collect the IPsec security policies.
+    supported_os: [linux]
+    collector: command
+    command: ip xfrm policy
+    output_file: ip_xfrm_policy.txt
+  -
+    description: Collect the IPsec security associations (tunnel endpoints, SPI and algorithms). The encryption and authentication keys are replaced by [redacted].
+    supported_os: [linux]
+    collector: command
+    command: ip xfrm state | awk '$1 == "auth" || $1 == "auth-trunc" || $1 == "enc" || $1 == "aead" || $1 == "comp" { $3 = "[redacted]" } { print }'
+    output_file: ip_xfrm_state.txt
+
+# References:
+# https://attack.mitre.org/techniques/T1572/
+# https://attack.mitre.org/techniques/T1090/

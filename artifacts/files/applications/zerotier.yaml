@@ -1,0 +1,22 @@
+version: 1.0
+artifacts:
+  -
+    description: Collect ZeroTier network configuration files (networks joined, local settings). The node identity and API token files (identity.secret, authtoken.secret) are not collected.
+    supported_os: [freebsd, linux, netbsd, openbsd, solaris]
+    collector: file
+    path: /var/lib/zerotier-one /var/db/zerotier-one
+    name_pattern: ["*.conf", "identity.public"]
+    file_type: [f]
+    ignore_date_range: true
+  -
+    description: Collect ZeroTier network configuration files (networks joined, local settings). The node identity and API token files (identity.secret, authtoken.secret) are not collected.
+    supported_os: [macos]
+    collector: file
+    path: /Library/"Application Support"/ZeroTier/One
+    name_pattern: ["*.conf", "identity.public"]
+    file_type: [f]
+    ignore_date_range: true
+
+# References:
+# https://attack.mitre.org/techniques/T1572/
+# https://docs.zerotier.com/config/

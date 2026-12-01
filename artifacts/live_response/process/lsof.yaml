@@ -1,11 +1,18 @@
-version: 3.0
+version: 3.1
 condition: command_exists "lsof"
 output_directory: /live_response/process
 artifacts:
   -
     description: Collect the list open files.
-    supported_os: [aix, esxi, freebsd, linux, macos, netscaler, openbsd, solaris]
+    supported_os: [aix, esxi, freebsd, linux, macos, netbsd, netscaler, openbsd, solaris]
     collector: command
     command: lsof -nPl
     output_file: lsof_-nPl.txt
-  
+  -
+    description: Collect the list of open files that have been unlinked (deleted) from the file system (link count less than 1).
+    supported_os: [aix, freebsd, linux, macos, netbsd, netscaler, openbsd, solaris]
+    collector: command
+    # BusyBox lsof ignores all options and would list every open file
+    condition: lsof -v 2>&1 | grep -q "revision"
+    command: lsof -nPl +L1
+    output_file: lsof_-nPl_+L1.txt

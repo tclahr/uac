@@ -1,0 +1,14 @@
+version: 1.0
+condition: command_exists "sfltool"
+output_directory: /live_response/system
+artifacts:
+  -
+    description: Display the Background Task Management (BTM) database, which lists the login items, launch agents and launch daemons registered by each user and application, with their developer and executable path (macOS 13 or later).
+    supported_os: [macos]
+    collector: command
+    command: sfltool dumpbtm
+    output_file: sfltool_dumpbtm.txt
+
+# References:
+# https://attack.mitre.org/techniques/T1547/015/
+# https://attack.mitre.org/techniques/T1543/001/

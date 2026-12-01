@@ -1,0 +1,26 @@
+version: 1.0
+condition: command_exists "resolvectl"
+output_directory: /live_response/network
+artifacts:
+  -
+    description: Collect the DNS configuration of systemd-resolved (global and per-link DNS servers and search domains).
+    supported_os: [linux]
+    collector: command
+    command: resolvectl status
+    output_file: resolvectl_status.txt
+  -
+    description: Collect the systemd-resolved resolver statistics.
+    supported_os: [linux]
+    collector: command
+    command: resolvectl statistics
+    output_file: resolvectl_statistics.txt
+  -
+    description: Collect the systemd-resolved DNS cache (systemd 254 or later). Shows the domains recently resolved by the host, such as C2 domains.
+    supported_os: [linux]
+    collector: command
+    command: resolvectl show-cache
+    output_file: resolvectl_show-cache.txt
+
+# References:
+# https://attack.mitre.org/techniques/T1071/004/
+# https://www.freedesktop.org/software/systemd/man/latest/resolvectl.html

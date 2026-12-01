@@ -1,0 +1,20 @@
+version: 1.0
+condition: command_exists "elastic-agent"
+output_directory: /live_response/system
+artifacts:
+  -
+    description: Display the Elastic Agent version.
+    supported_os: [linux, macos]
+    collector: command
+    command: elastic-agent version
+    output_file: elastic-agent_version.txt
+  -
+    description: Display the Elastic Agent status and the health of its components (e.g. Elastic Defend), to detect tampering.
+    supported_os: [linux, macos]
+    collector: command
+    command: elastic-agent status --output yaml
+    output_file: elastic-agent_status.txt
+
+# References:
+# https://attack.mitre.org/techniques/T1562/001/
+# https://www.elastic.co/guide/en/fleet/current/elastic-agent-cmd-options.html
