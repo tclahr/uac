@@ -67,6 +67,7 @@ All notable changes to this project will be documented in this file.
 - `live_response/system/spctl.yaml`: Added collection of Gatekeeper status [macos].
 - `live_response/system/sshd.yaml`: Added collection of the effective sshd configuration (`sshd -T`), and of the per-user configuration when Match blocks are used [esxi, freebsd, linux, macos, netbsd, netscaler, openbsd, solaris].
 - `profiles/full.yaml`, `profiles/ir_triage.yaml`, `profiles/offline.yaml`, `profiles/offline_ir_triage.yaml`: Added `files/applications/anydesk.yaml`, `atftp.yaml`, `cloudflared.yaml`, `meshagent.yaml`, `ngrok.yaml`, `nomachine.yaml`, `php.yaml`, `python.yaml`, `rclone.yaml`, `rustdesk.yaml`, `screenconnect.yaml`, `splashtop.yaml`, `sqlite.yaml`, `teamviewer.yaml`, `vnc.yaml`, `vscode.yaml` and `zerotier.yaml`, and `mongodb.yaml`, `mysql.yaml`, `nodejs.yaml`, `postgresql.yaml`, `redis.yaml` and `ruby.yaml` to the triage profiles. Added `hash_executables/pam_nss_modules.yaml` to the `full`, `ir_triage`, `offline` and `offline_ir_triage` profiles.
+- `live_response/logs/log_collect.yaml`: Added collection of the macOS Unified Logs into a logarchive using `log collect` [macos]. (by [F9mc](https://github.com/F9mc))
 - `webserver/webroot_scripts.yaml`, `webserver/webroot_recent_files.yaml`: Added listing and hashing of server-side scripts in web roots for web shell hunting [linux]. (by [JuggeM](https://github.com/JuggeM))
 
 ### Removed Artifacts
