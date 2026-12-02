@@ -9,6 +9,7 @@ All notable changes to this project will be documented in this file.
 - Failed transfers to S3 (Amazon, Google and IBM), Amazon S3 presigned URL and Azure Storage SAS URL are now retried up to 3 times. Azure Storage SAS URL uploads in blocks retry only the failed block instead of restarting the whole upload.
 - S3 transfers (Amazon, Google and IBM) of files larger than 100 MiB now use multipart upload when `curl` is available, so a failed part is retried without restarting the whole upload. The multipart upload is aborted on failure, so no orphan parts are left on the server.
 - Failed SFTP transfers are now retried up to 3 times, resuming the partially uploaded file using `reput` (OpenSSH 6.5 or later).
+- Updated artifact references: added MITRE ATT&CK (v20) technique references to artifacts that collect evidence of persistence, privilege escalation, defense evasion, credential access, command and control and exfiltration, and to the related logs. Techniques revoked in ATT&CK v20 were replaced (`T1562.001` by `T1685`, `T1562.004` by `T1686`), broken or moved links were updated, and all references are now in a `# References:` block at the end of each artifact file.
 
 ### Artifacts
 
