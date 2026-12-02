@@ -10,4 +10,4 @@ artifacts:
     output_file: security_authorizationdb_read_system.login.console.txt
 
 # References:
-# https://attack.mitre.org/techniques/T1547/002/
+# https://attack.mitre.org/techniques/T1556/

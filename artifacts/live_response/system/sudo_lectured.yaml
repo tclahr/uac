@@ -23,3 +23,6 @@ artifacts:
     foreach: ls "%mount_point%/var/lib/sudo/lectured"
     command: stat --format='{"File": "%n", "Size": %s, "Blocks": %b, "IOBlock": %o, "Type": "%F", "Device": "%D", "Inode": %i, "Permissions": "%a", "Links": %h, "UID": %u, "GID": %g, "Access": "%x", "Modify": "%y", "Change": "%z"}' "%mount_point%/var/lib/sudo/lectured/%line%"
     output_file: sudo_lectured_timestamps.json
+
+# References:
+# https://attack.mitre.org/techniques/T1548/003/

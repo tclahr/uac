@@ -21,4 +21,4 @@ artifacts:
 
 # References:
 # https://attack.mitre.org/techniques/T1572/
-# https://ngrok.com/docs/agent/config/
+# https://ngrok.com/docs/gateway/agent/config

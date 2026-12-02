@@ -6,3 +6,7 @@ artifacts:
     collector: file
     path: %user_home%/.nscli_history
 
+# References:
+# https://attack.mitre.org/techniques/T1552/003/
+# https://attack.mitre.org/techniques/T1059/008/
+# https://attack.mitre.org/techniques/T1070/003/

@@ -16,4 +16,6 @@ artifacts:
     supported_os: [solaris]
     collector: file
     path: /var/pkg/publisher/*/pkg
-  
+
+# References:
+# https://attack.mitre.org/techniques/T1546/016/

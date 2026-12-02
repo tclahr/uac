@@ -8,4 +8,6 @@ artifacts:
     collector: command
     command: crle
     output_file: crle.txt
-  
+
+# References:
+# https://attack.mitre.org/techniques/T1574/006/

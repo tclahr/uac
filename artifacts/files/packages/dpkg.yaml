@@ -12,3 +12,6 @@ artifacts:
     collector: file
     path: /var/log/dpkg.log
     ignore_date_range: true
+
+# References:
+# https://attack.mitre.org/techniques/T1546/016/

@@ -26,4 +26,7 @@ artifacts:
     collector: command
     command: mdatp threat list
     output_file: mdatp_threat_list.txt
-  
+
+# References:
+# https://attack.mitre.org/techniques/T1685/
+# https://attack.mitre.org/techniques/T1564/012/

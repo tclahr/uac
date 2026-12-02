@@ -1,10 +1,5 @@
 version: 1.0
 output_directory: /chkrootkit
-# Collect /etc/ld.so.preload even if it is hidden by LD_PRELOAD Rootkits.
-# ref 1: https://www.youtube.com/watch?v=3UrEJzqqPYQ
-# ref 2: https://righteousit.com/wp-content/uploads/2024/04/ld_preload-rootkits.pdf
-# ref 3: https://www.youtube.com/watch?v=-K9hhqv21P8
-# ref 4: https://righteousit.com/wp-content/uploads/2024/04/xfs_db-ftw.pdf
 artifacts:
   -
     description: Dump /etc/ld.so.preload with debugfs.
@@ -26,3 +21,13 @@ artifacts:
     collector: stat
     path: /etc/ld.so.preload
     output_file: stat_etc_ld_so_preload.txt
+
+# References:
+# https://attack.mitre.org/techniques/T1574/006/
+# https://attack.mitre.org/techniques/T1014/
+# https://attack.mitre.org/techniques/T1564/001/
+# https://www.elastic.co/security-labs/continuation-on-persistence-mechanisms
+# https://www.youtube.com/watch?v=3UrEJzqqPYQ
+# https://righteousit.com/wp-content/uploads/2024/04/ld_preload-rootkits.pdf
+# https://www.youtube.com/watch?v=-K9hhqv21P8
+# https://righteousit.com/wp-content/uploads/2024/04/xfs_db-ftw.pdf

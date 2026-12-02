@@ -8,5 +8,6 @@ artifacts:
     collector: command
     command: vm-support -V
     output_file: vm-support_-V.txt
-  
- 
+
+# References:
+# https://attack.mitre.org/techniques/T1564/006/

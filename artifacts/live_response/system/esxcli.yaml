@@ -86,3 +86,8 @@ artifacts:
     collector: command
     command: esxcli system version get
     output_file: esxcli_system_version_get.txt
+
+# References:
+# https://attack.mitre.org/techniques/T1547/006/
+# https://attack.mitre.org/techniques/T1078/003/
+# https://attack.mitre.org/techniques/T1685/

@@ -14,3 +14,7 @@ artifacts:
     path: /private/var/tmp
     file_type: [f, l]
     max_file_size: 10485760 # 10MB
+
+# References:
+# https://attack.mitre.org/techniques/T1074/001/
+# https://attack.mitre.org/techniques/T1105/

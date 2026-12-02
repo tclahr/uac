@@ -57,6 +57,6 @@ artifacts:
     foreach: mount | awk 'BEGIN { FS=" on "; } { print $2; }' | grep "/proc/[0-9]" | awk '{print $1}'
     command: umount "%line%"
     output_file: umount_%line%.txt
-    
+
 # References:
 # https://dfir.ch/posts/slash-proc/

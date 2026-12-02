@@ -19,4 +19,6 @@ artifacts:
     collector: file
     path: /Volumes/*/.Trashes
     ignore_date_range: true
-  
+
+# References:
+# https://attack.mitre.org/techniques/T1070/004/

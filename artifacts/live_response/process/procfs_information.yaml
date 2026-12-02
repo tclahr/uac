@@ -561,4 +561,7 @@ artifacts:
     command: strings.sh /proc/%line%/status
     output_directory: /live_response/process/proc/%line%
     output_file: status.txt
-    
+
+# References:
+# https://attack.mitre.org/techniques/T1036/005/
+# https://attack.mitre.org/techniques/T1036/011/

@@ -12,4 +12,6 @@ artifacts:
     collector: file
     path: %user_home%/Library/Keychains
     ignore_date_range: true
-  
+
+# References:
+# https://attack.mitre.org/techniques/T1555/001/

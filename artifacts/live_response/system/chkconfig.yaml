@@ -8,4 +8,7 @@ artifacts:
     collector: command
     command: chkconfig --list
     output_file: chkconfig_--list.txt
-  
+
+# References:
+# https://attack.mitre.org/techniques/T1037/004/
+# https://attack.mitre.org/techniques/T1543/

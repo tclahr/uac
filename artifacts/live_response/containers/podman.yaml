@@ -100,3 +100,9 @@ artifacts:
     foreach: podman container ps --all | sed 1d | awk '{print $1}'
     command: podman stats --no-stream %line%
     output_file: podman_stats_%line%.txt
+
+# References:
+# https://attack.mitre.org/techniques/T1610/
+# https://attack.mitre.org/techniques/T1612/
+# https://attack.mitre.org/techniques/T1611/
+# https://attack.mitre.org/techniques/T1543/005/

@@ -1,7 +1,5 @@
 version: 1.1
 artifacts:
-# Git hooks/Git pager can be used to run persistence.
-# ref: https://www.elastic.co/security-labs/sequel-on-persistence-mechanisms
   -
     description: Collect Git hooks under .git/hooks directory.
     supported_os: [linux, macos]
@@ -26,3 +24,8 @@ artifacts:
     collector: file
     path: %user_home%/.config/git/config
     exclude_nologin_users: true
+
+# References:
+# https://attack.mitre.org/techniques/T1546/
+# https://www.elastic.co/security-labs/sequel-on-persistence-mechanisms
+# https://git-scm.com/docs/githooks

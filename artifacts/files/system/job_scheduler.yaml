@@ -25,3 +25,8 @@ artifacts:
     supported_os: [macos]
     collector: file
     path: /private/var/at
+
+# References:
+# https://attack.mitre.org/techniques/T1053/003/
+# https://attack.mitre.org/techniques/T1053/002/
+# https://www.elastic.co/security-labs/primer-on-persistence-mechanisms

@@ -11,4 +11,6 @@ artifacts:
     permissions: [-0040]
     exclude_file_system: [proc, procfs]
     output_file: group_writable_files.txt
-  
+
+# References:
+# https://attack.mitre.org/techniques/T1222/002/

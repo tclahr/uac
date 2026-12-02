@@ -12,4 +12,6 @@ artifacts:
     collector: file
     path: %user_home%/.Qsync
     exclude_nologin_users: true
-  
+
+# References:
+# https://attack.mitre.org/techniques/T1567/002/

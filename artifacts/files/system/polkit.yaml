@@ -7,4 +7,6 @@ artifacts:
     path: /etc/polkit-1 /usr/share/polkit-1 /usr/lib/polkit-1 /var/lib/polkit-1
 
 # References:
+# https://attack.mitre.org/techniques/T1543/
+# https://attack.mitre.org/techniques/T1548/
 # https://www.elastic.co/security-labs/the-grand-finale-on-linux-persistence

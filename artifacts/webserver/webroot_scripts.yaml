@@ -25,3 +25,7 @@ artifacts:
     max_file_size: 10485760 # 10MB
     ignore_date_range: true
     output_file: webroot_scripts_hash
+
+# References:
+# https://attack.mitre.org/techniques/T1505/003/
+# https://www.elastic.co/security-labs/continuation-on-persistence-mechanisms

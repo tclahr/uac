@@ -15,4 +15,9 @@ artifacts:
     supported_os: [all]
     collector: file
     path: /etc/powershell/profile.ps1
-  
+
+# References:
+# https://attack.mitre.org/techniques/T1552/003/
+# https://attack.mitre.org/techniques/T1059/001/
+# https://attack.mitre.org/techniques/T1070/003/
+# https://attack.mitre.org/techniques/T1690/

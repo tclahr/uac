@@ -11,4 +11,7 @@ artifacts:
     file_type: [f]
     permissions: [-4000]
     output_file: suid.txt
-  
+
+# References:
+# https://attack.mitre.org/techniques/T1548/001/
+# https://www.elastic.co/security-labs/primer-on-persistence-mechanisms

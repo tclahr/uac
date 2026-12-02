@@ -6,3 +6,7 @@ artifacts:
     collector: file
     path: /var/ld
     ignore_date_range: true
+
+# References:
+# https://attack.mitre.org/techniques/T1574/006/
+# https://www.elastic.co/security-labs/continuation-on-persistence-mechanisms

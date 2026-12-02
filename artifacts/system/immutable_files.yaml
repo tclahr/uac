@@ -11,3 +11,6 @@ artifacts:
     file_type: [f]
     command: lsattr -d | awk '$1 ~ /i/ && $1 !~ /^\\//'
     output_file: immutable_files.txt
+
+# References:
+# https://attack.mitre.org/techniques/T1222/002/

@@ -24,5 +24,6 @@ artifacts:
     path: /var/opt/thinlinc/sessions
 
 # References:
+# https://attack.mitre.org/techniques/T1219/002/
 # https://www.cendio.com/resources/docs/tag/client_logfile_placement.html
 # https://www.cendio.com/resources/docs/tag/config_logging.html

@@ -28,4 +28,8 @@ artifacts:
     collector: file
     path: %temp_directory%/files/shell/xonsh_history_file.txt
     is_file_list: true
-  
+
+# References:
+# https://attack.mitre.org/techniques/T1552/003/
+# https://attack.mitre.org/techniques/T1546/004/
+# https://attack.mitre.org/techniques/T1070/003/

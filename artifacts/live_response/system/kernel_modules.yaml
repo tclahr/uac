@@ -15,6 +15,8 @@ artifacts:
     command: ls -la /sys/module/%line%/parameters
     output_directory: /live_response/system/module/%line%
     output_file: parameters.txt
-  
+
 # References:
+# https://attack.mitre.org/techniques/T1547/006/
+# https://attack.mitre.org/techniques/T1014/
 # https://www.defensive-security.com/storage/uploads/Advanced%20Linux%20Detection%20and%20Forensics%20Cheatsheet%20by%20Defensive%20Security.pdf

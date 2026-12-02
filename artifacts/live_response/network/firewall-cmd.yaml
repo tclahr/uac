@@ -32,3 +32,6 @@ artifacts:
     collector: command
     command: firewall-cmd --list-all-zones
     output_file: firewall-cmd_--list-all-zones.txt
+
+# References:
+# https://attack.mitre.org/techniques/T1686/

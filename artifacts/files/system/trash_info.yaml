@@ -6,3 +6,6 @@ artifacts:
     collector: file
     path: %user_home%/.local/share/Trash/info/*.trashinfo
     exclude_nologin_users: true
+
+# References:
+# https://attack.mitre.org/techniques/T1070/004/

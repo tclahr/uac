@@ -10,4 +10,8 @@ artifacts:
     supported_os: [all]
     collector: file
     path: %user_home%/.config/elvish/rc.elv
-  
+
+# References:
+# https://attack.mitre.org/techniques/T1552/003/
+# https://attack.mitre.org/techniques/T1546/004/
+# https://attack.mitre.org/techniques/T1070/003/

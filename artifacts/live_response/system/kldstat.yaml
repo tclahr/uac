@@ -8,4 +8,7 @@ artifacts:
     collector: command
     command: kldstat -v
     output_file: kldstat_-v.txt
-  
+
+# References:
+# https://attack.mitre.org/techniques/T1547/006/
+# https://attack.mitre.org/techniques/T1014/

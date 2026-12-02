@@ -34,4 +34,4 @@ artifacts:
     output_file: sentinelctl_status.txt
 
 # References:
-# https://attack.mitre.org/techniques/T1562/001/
+# https://attack.mitre.org/techniques/T1685/

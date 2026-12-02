@@ -8,4 +8,6 @@ artifacts:
     collector: command
     command: csrutil status
     output_file: csrutil_status.txt
-  
+
+# References:
+# https://attack.mitre.org/techniques/T1685/

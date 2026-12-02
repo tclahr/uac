@@ -34,3 +34,6 @@ artifacts:
     max_file_size: 2g
     ignore_date_range: true
     exclude_nologin_users: true
+
+# References:
+# https://attack.mitre.org/techniques/T1176/002/

@@ -12,4 +12,5 @@ artifacts:
     path: %user_home%/.config/upstart
 
 # References:
+# https://attack.mitre.org/techniques/T1037/
 # https://www.elastic.co/security-labs/sequel-on-persistence-mechanisms

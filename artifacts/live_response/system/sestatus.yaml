@@ -8,4 +8,6 @@ artifacts:
     collector: command
     command: sestatus -v
     output_file: sestatus_-v.txt
-  
+
+# References:
+# https://attack.mitre.org/techniques/T1685/

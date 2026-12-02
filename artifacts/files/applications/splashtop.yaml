@@ -28,3 +28,6 @@ artifacts:
     collector: file
     path: /Library/Logs/DiagnosticReports/Splashtop*
     ignore_date_range: true
+
+# References:
+# https://attack.mitre.org/techniques/T1219/002/

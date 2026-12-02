@@ -32,4 +32,8 @@ artifacts:
     collector: file
     path: /run/user/*/systemd/transient
     name_pattern: ["*.scope", "*.service", "*.timer"]
-  
+
+# References:
+# https://attack.mitre.org/techniques/T1543/002/
+# https://attack.mitre.org/techniques/T1053/006/
+# https://www.elastic.co/security-labs/primer-on-persistence-mechanisms

@@ -43,4 +43,6 @@ artifacts:
     foreach: vim-cmd vmsvc/getallvms | tail -1 | awk '{print $1}'
     command: vim-cmd vmsvc/get.networks %line%
     output_file: vim-cmd_vmsvc_get.networks_%line%.txt
- 
+
+# References:
+# https://attack.mitre.org/techniques/T1564/006/

@@ -14,4 +14,6 @@ artifacts:
     collector: command
     command: auditctl -s
     output_file: auditctl_-s.txt
-  
+
+# References:
+# https://attack.mitre.org/techniques/T1685/004/

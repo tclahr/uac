@@ -8,3 +8,6 @@ artifacts:
     collector: command
     command: ufw status verbose
     output_file: ufw_status_verbose.txt
+
+# References:
+# https://attack.mitre.org/techniques/T1686/

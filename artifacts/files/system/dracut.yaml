@@ -7,4 +7,5 @@ artifacts:
     path: /lib/dracut /usr/lib/dracut
 
 # References:
+# https://attack.mitre.org/techniques/T1542/
 # https://www.elastic.co/security-labs/the-grand-finale-on-linux-persistence

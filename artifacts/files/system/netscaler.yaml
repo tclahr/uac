@@ -29,5 +29,7 @@ artifacts:
     max_file_size: 10485760 # 10MB
 
 # References:
-# https://www.mandiant.com/resources/blog/citrix-zero-day-espionage
+# https://attack.mitre.org/techniques/T1190/
+# https://attack.mitre.org/techniques/T1505/003/
+# https://cloud.google.com/blog/topics/threat-intelligence/citrix-zero-day-espionage
 # https://www.deyda.net/index.php/en/2023/07/19/checklist-for-citrix-adc-cve-2023-3519/

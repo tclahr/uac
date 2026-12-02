@@ -8,4 +8,7 @@ artifacts:
     collector: command
     command: containerd config dump
     output_file: containerd_config_dump.txt
-  
+
+# References:
+# https://attack.mitre.org/techniques/T1610/
+# https://attack.mitre.org/techniques/T1543/005/

@@ -16,5 +16,5 @@ artifacts:
     output_file: elastic-agent_status.txt
 
 # References:
-# https://attack.mitre.org/techniques/T1562/001/
-# https://www.elastic.co/guide/en/fleet/current/elastic-agent-cmd-options.html
+# https://attack.mitre.org/techniques/T1685/
+# https://www.elastic.co/docs/reference/fleet/agent-command-reference

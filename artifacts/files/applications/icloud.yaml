@@ -13,4 +13,6 @@ artifacts:
     path: %user_home%/Library/"Application Support"/CloudDocs/session/db
     name_pattern: ["client.db*", "server.db*"]
     exclude_nologin_users: true
-  
+
+# References:
+# https://attack.mitre.org/techniques/T1567/002/

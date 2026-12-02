@@ -14,4 +14,6 @@ artifacts:
     collector: command
     command: svcs -x -v
     output_file: svcs_-x_-v.txt
-  
+
+# References:
+# https://attack.mitre.org/techniques/T1543/

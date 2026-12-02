@@ -26,4 +26,6 @@ artifacts:
     collector: command
     command: /Applications/Falcon.app/Contents/Resources/falconctl stats
     output_file: falconctl_stats.txt
-  
+
+# References:
+# https://attack.mitre.org/techniques/T1685/

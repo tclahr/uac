@@ -10,4 +10,4 @@ artifacts:
     ignore_date_range: true
 
 # References:
-# https://attack.mitre.org/techniques/T1547/002/
+# https://attack.mitre.org/techniques/T1556/

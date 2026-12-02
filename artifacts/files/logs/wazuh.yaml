@@ -34,5 +34,5 @@ artifacts:
     ignore_date_range: true
 
 # References:
-# https://attack.mitre.org/techniques/T1562/001/
+# https://attack.mitre.org/techniques/T1685/
 # https://documentation.wazuh.com/current/user-manual/reference/ossec-conf/index.html
