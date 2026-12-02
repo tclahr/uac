@@ -48,3 +48,8 @@ artifacts:
     path: %user_home%/.kde/share/config/konquerorrc
     ignore_date_range: true
     exclude_nologin_users: true
+
+# References:
+# https://attack.mitre.org/techniques/T1217/
+# https://attack.mitre.org/techniques/T1555/003/
+# https://attack.mitre.org/techniques/T1539/

@@ -92,4 +92,6 @@ artifacts:
     foreach: lxc-ls -1
     command: lxc-info -i -p -S -s %line% 
     output_file: lxc-info_-i_-p_-S_-s_%line%.txt
-    
+
+# References:
+# https://attack.mitre.org/techniques/T1610/

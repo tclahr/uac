@@ -70,3 +70,6 @@ artifacts:
     foreach: cat "%temp_directory%/live_response/system/lastb_compressed_btmp_files.txt"
     command: zcat "%line%" | lastb
     output_file: lastb_-f_%line%.txt
+
+# References:
+# https://attack.mitre.org/techniques/T1110/

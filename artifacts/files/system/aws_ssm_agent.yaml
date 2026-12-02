@@ -1,6 +1,4 @@
 version: 1.0
-# References:
-# https://docs.aws.amazon.com/systems-manager/latest/userguide/ssm-agent-logs.html
 artifacts:
   -
     description: Collect AWS Systems Manager Agent (SSM Agent) configuration files.
@@ -12,3 +10,7 @@ artifacts:
     supported_os: [linux]
     collector: file
     path: /var/log/amazon/ssm/*.log
+
+# References:
+# https://attack.mitre.org/techniques/T1651/
+# https://docs.aws.amazon.com/systems-manager/latest/userguide/ssm-agent-logs.html

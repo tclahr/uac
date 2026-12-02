@@ -8,3 +8,6 @@ artifacts:
     collector: command
     command: arp -a
     output_file: arp_-a.txt
+
+# References:
+# https://attack.mitre.org/techniques/T1557/002/

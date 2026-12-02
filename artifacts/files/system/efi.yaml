@@ -20,4 +20,4 @@ artifacts:
 
 # References:
 # https://attack.mitre.org/techniques/T1542/003/
-# https://www.welivesecurity.com/en/eset-research/bootkitty-analyzing-first-uefi-bootkit-linux/
+# https://www.eset.com/blog/en/research/bootkitty-analyzing-first-uefi-bootkit-linux/

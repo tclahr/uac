@@ -30,4 +30,4 @@ artifacts:
     output_file: ip6tables-legacy-save_-c.txt
 
 # References:
-# https://attack.mitre.org/techniques/T1562/004/
+# https://attack.mitre.org/techniques/T1686/

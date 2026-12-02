@@ -8,3 +8,6 @@ artifacts:
     collector: command
     command: ipfw list
     output_file: ipfw_list.txt
+
+# References:
+# https://attack.mitre.org/techniques/T1686/

@@ -8,4 +8,6 @@ artifacts:
     collector: command
     command: getenforce
     output_file: getenforce.txt
-  
+
+# References:
+# https://attack.mitre.org/techniques/T1685/

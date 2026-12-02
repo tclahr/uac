@@ -15,3 +15,7 @@ artifacts:
     path: /var/log/apache /var/log/apache2 /var/log/httpd
     file_type: [f, l]
     max_file_size: 1073741824 # 1GB
+
+# References:
+# https://attack.mitre.org/techniques/T1190/
+# https://attack.mitre.org/techniques/T1505/003/

@@ -16,3 +16,8 @@ artifacts:
     name_pattern: ["*.xml*", "*.sqlite3*"]
     ignore_date_range: true
     exclude_nologin_users: true
+
+# References:
+# https://attack.mitre.org/techniques/T1071/002/
+# https://attack.mitre.org/techniques/T1048/003/
+# https://attack.mitre.org/techniques/T1552/001/

@@ -8,4 +8,7 @@ artifacts:
     collector: command
     command: service --status-all
     output_file: service_--status-all.txt
-  
+
+# References:
+# https://attack.mitre.org/techniques/T1037/004/
+# https://attack.mitre.org/techniques/T1543/

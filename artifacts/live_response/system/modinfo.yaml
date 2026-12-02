@@ -16,4 +16,7 @@ artifacts:
     command: modinfo
     output_directory: /live_response/system
     output_file: modinfo.txt
-  
+
+# References:
+# https://attack.mitre.org/techniques/T1547/006/
+# https://attack.mitre.org/techniques/T1014/

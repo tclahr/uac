@@ -12,4 +12,5 @@ artifacts:
     path: %user_home%/.local/share/dbus-1
 
 # References:
+# https://attack.mitre.org/techniques/T1543/
 # https://www.elastic.co/security-labs/the-grand-finale-on-linux-persistence

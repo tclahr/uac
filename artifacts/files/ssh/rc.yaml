@@ -5,3 +5,8 @@ artifacts:
     supported_os: [all]
     collector: file
     path: %user_home%/.ssh/rc
+
+# References:
+# https://attack.mitre.org/techniques/T1037/
+# https://attack.mitre.org/techniques/T1546/
+# https://man.openbsd.org/sshd#SSHRC

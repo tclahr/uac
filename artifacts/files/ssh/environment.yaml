@@ -8,3 +8,4 @@ artifacts:
 
 # References:
 # https://attack.mitre.org/techniques/T1546/
+# https://man.openbsd.org/sshd#FILES

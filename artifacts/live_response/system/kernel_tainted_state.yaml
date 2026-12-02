@@ -21,4 +21,6 @@ artifacts:
     output_file: modules_tainting_the_kernel.txt
 
 # References:
+# https://attack.mitre.org/techniques/T1547/006/
+# https://attack.mitre.org/techniques/T1014/
 # https://www.kernel.org/doc/html/latest/admin-guide/tainted-kernels.html

@@ -10,4 +10,4 @@ artifacts:
     exclude_nologin_users: true
 
 # References:
-# https://www.crowdstrike.com/blog/reconstructing-command-line-activity-on-macos/
+# https://www.crowdstrike.com/en-us/blog/reconstructing-command-line-activity-on-macos/

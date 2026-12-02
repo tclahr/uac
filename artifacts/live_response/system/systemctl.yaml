@@ -26,4 +26,8 @@ artifacts:
     collector: command
     command: systemctl list-unit-files
     output_file: systemctl_list-unit-files.txt
-  
+
+# References:
+# https://attack.mitre.org/techniques/T1543/002/
+# https://attack.mitre.org/techniques/T1053/006/
+# https://attack.mitre.org/techniques/T1569/003/

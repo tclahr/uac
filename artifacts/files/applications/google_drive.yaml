@@ -1,7 +1,5 @@
 version: 1.0
 artifacts:
-# References:
-# https://forensafe.com/blogs/windows_google_drive.html
   -
     description: Collect the database that contains information about all of the devices that have been partially or completely backed to Google Drive or any device that has been connected to the computer while Google Drive App was running. The database also stores information about the root (folders) synced to the cloud using Google Drive desktop app.
     supported_os: [macos]
@@ -26,3 +24,7 @@ artifacts:
     collector: file
     path: %user_home%/Library/"Application Support"/Google/DriveFS/Logs
     exclude_nologin_users: true
+
+# References:
+# https://attack.mitre.org/techniques/T1567/002/
+# https://forensafe.com/blogs/windows_google_drive.html

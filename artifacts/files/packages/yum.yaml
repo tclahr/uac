@@ -1,6 +1,4 @@
 version: 1.0
-# YUM can be used to run persistence.
-# ref: https://www.elastic.co/security-labs/sequel-on-persistence-mechanisms
 artifacts:
   -
     description: Collect configuration files under /etc/yum/pluginconf.d/ directory.
@@ -12,3 +10,7 @@ artifacts:
     supported_os: [linux]
     collector: file
     path: /usr/lib/yum-plugins
+
+# References:
+# https://attack.mitre.org/techniques/T1546/016/
+# https://www.elastic.co/security-labs/sequel-on-persistence-mechanisms

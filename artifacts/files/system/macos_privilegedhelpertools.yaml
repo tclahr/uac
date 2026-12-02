@@ -6,3 +6,6 @@ artifacts:
     collector: file
     path: /Library/PrivilegedHelperTools
     ignore_date_range: true
+
+# References:
+# https://attack.mitre.org/techniques/T1543/004/

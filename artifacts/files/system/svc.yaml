@@ -13,3 +13,5 @@ artifacts:
     path: /lib/svc/method
     ignore_date_range: true
 
+# References:
+# https://attack.mitre.org/techniques/T1543/

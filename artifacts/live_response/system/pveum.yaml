@@ -14,4 +14,7 @@ artifacts:
     collector: command
     command: pveum group list
     output_file: pveum_group_list.txt
-  
+
+# References:
+# https://attack.mitre.org/techniques/T1136/
+# https://attack.mitre.org/techniques/T1098/

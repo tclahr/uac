@@ -20,4 +20,4 @@ artifacts:
 
 # References:
 # https://attack.mitre.org/techniques/T1037/
-# https://cloudinit.readthedocs.io/en/latest/reference/base_config_reference.html
+# https://docs.cloud-init.io/en/latest/reference/base_config_reference.html

@@ -6,3 +6,6 @@ artifacts:
     collector: file
     path: /var/log
     name_pattern: ["*.journal", "*.journal~"]
+
+# References:
+# https://attack.mitre.org/techniques/T1685/006/

@@ -51,6 +51,6 @@ artifacts:
     exclude_nologin_users: true
 
 # References:
-# https://attack.mitre.org/techniques/T1219/
 # https://attack.mitre.org/techniques/T1176/002/
+# https://attack.mitre.org/techniques/T1219/001/
 # https://code.visualstudio.com/docs/remote/tunnels

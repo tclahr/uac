@@ -42,6 +42,7 @@ artifacts:
     supported_os: [linux]
     collector: file
     path: /var/log/anydesk.trace
-  
+
 # References:
-# https://support.anydesk.com/knowledge/trace-files
+# https://attack.mitre.org/techniques/T1219/002/
+# https://support.anydesk.com/what-are-trace-files

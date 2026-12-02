@@ -8,3 +8,7 @@ artifacts:
     file_type: [f, l]
     max_depth: 2
     max_file_size: 209715200 # 200MB
+
+# References:
+# https://attack.mitre.org/techniques/T1110/
+# https://attack.mitre.org/techniques/T1505/003/

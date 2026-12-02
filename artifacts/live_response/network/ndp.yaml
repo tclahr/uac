@@ -8,3 +8,6 @@ artifacts:
     collector: command
     command: ndp -a
     output_file: ndp_-a.txt
+
+# References:
+# https://attack.mitre.org/techniques/T1557/

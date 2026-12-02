@@ -8,3 +8,6 @@ artifacts:
     collector: command
     command: nft list ruleset
     output_file: nft_list_ruleset.txt
+
+# References:
+# https://attack.mitre.org/techniques/T1686/

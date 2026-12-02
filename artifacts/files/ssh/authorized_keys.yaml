@@ -5,3 +5,8 @@ artifacts:
     supported_os: [all]
     collector: file
     path: %user_home%/.ssh/authorized_keys*
+
+# References:
+# https://attack.mitre.org/techniques/T1098/004/
+# https://www.elastic.co/security-labs/continuation-on-persistence-mechanisms
+# https://man.openbsd.org/sshd#AUTHORIZED_KEYS_FILE_FORMAT

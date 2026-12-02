@@ -15,3 +15,7 @@ artifacts:
     path: %user_home%/.jenkins
     name_pattern: ["config.xml","build.xml"]
     file_type: [f]
+
+# References:
+# https://attack.mitre.org/techniques/T1072/
+# https://attack.mitre.org/techniques/T1552/001/

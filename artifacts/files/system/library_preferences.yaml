@@ -15,4 +15,7 @@ artifacts:
     name_pattern: ["*.plist", ".*.plist"]
     ignore_date_range: true
     exclude_nologin_users: true
-  
+
+# References:
+# https://attack.mitre.org/techniques/T1647/
+# https://attack.mitre.org/techniques/T1037/002/

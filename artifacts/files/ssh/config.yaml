@@ -5,3 +5,8 @@ artifacts:
     supported_os: [all]
     collector: file
     path: %user_home%/.ssh/config
+
+# References:
+# https://attack.mitre.org/techniques/T1021/004/
+# https://attack.mitre.org/techniques/T1572/
+# https://man.openbsd.org/ssh_config

@@ -14,4 +14,7 @@ artifacts:
     collector: command
     command: chkrootkit -n -x -r "%mount_point%"
     output_file: chkrootkit_-n_-r_-x.txt
-  
+
+# References:
+# https://attack.mitre.org/techniques/T1014/
+# https://www.chkrootkit.org/

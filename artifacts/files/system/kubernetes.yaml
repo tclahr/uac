@@ -32,4 +32,5 @@ artifacts:
 # References:
 # https://attack.mitre.org/techniques/T1610/
 # https://attack.mitre.org/techniques/T1053/007/
+# https://attack.mitre.org/techniques/T1543/005/
 # https://docs.k3s.io/installation/packaged-components#auto-deploying-manifests-addons

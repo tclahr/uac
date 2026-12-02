@@ -8,4 +8,6 @@ artifacts:
     collector: command
     command: vmctl status
     output_file: vmctl_status.txt
- 
+
+# References:
+# https://attack.mitre.org/techniques/T1564/006/

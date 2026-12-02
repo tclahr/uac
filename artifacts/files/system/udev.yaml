@@ -1,10 +1,12 @@
 version: 1.2
-# udev rules can be abused to run persistence.
-# ref 1: https://www.elastic.co/security-labs/sequel-on-persistence-mechanisms
-# ref 2: https://ch4ik0.github.io/en/posts/leveraging-Linux-udev-for-persistence/
 artifacts:
   -
     description: Collect udev rule files.
     supported_os: [linux]
     collector: file
     path: /etc/udev/rules.d /usr/lib/udev/rules.d /run/udev/rules.d
+
+# References:
+# https://attack.mitre.org/techniques/T1546/017/
+# https://www.elastic.co/security-labs/sequel-on-persistence-mechanisms
+# https://ch4ik0.github.io/en/posts/leveraging-Linux-udev-for-persistence/

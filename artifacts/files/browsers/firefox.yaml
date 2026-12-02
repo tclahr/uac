@@ -53,4 +53,8 @@ artifacts:
     exclude_nologin_users: true
 
 # References:
+# https://attack.mitre.org/techniques/T1217/
+# https://attack.mitre.org/techniques/T1555/003/
+# https://attack.mitre.org/techniques/T1539/
+# https://attack.mitre.org/techniques/T1176/001/
 # https://www.sans.org/posters/windows-third-party-apps-forensics-poster/

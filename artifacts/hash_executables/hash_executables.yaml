@@ -10,3 +10,7 @@ artifacts:
     file_type: [f]
     permissions: [-001, -010, -100]
     output_file: hash_executables
+
+# References:
+# https://attack.mitre.org/techniques/T1554/
+# https://attack.mitre.org/techniques/T1036/005/

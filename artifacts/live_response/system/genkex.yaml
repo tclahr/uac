@@ -8,4 +8,7 @@ artifacts:
     collector: command
     command: genkex
     output_file: genkex.txt
-  
+
+# References:
+# https://attack.mitre.org/techniques/T1547/006/
+# https://attack.mitre.org/techniques/T1014/

@@ -5,3 +5,7 @@ artifacts:
     supported_os: [all]
     collector: file
     path: %user_home%/.ssh/*.pub
+
+# References:
+# https://attack.mitre.org/techniques/T1098/004/
+# https://attack.mitre.org/techniques/T1021/004/

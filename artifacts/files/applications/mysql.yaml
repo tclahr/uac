@@ -8,4 +8,5 @@ artifacts:
 
 # References:
 # https://attack.mitre.org/techniques/T1005/
-# https://attack.mitre.org/techniques/T1213/
+# https://attack.mitre.org/techniques/T1213/006/
+# https://attack.mitre.org/techniques/T1552/003/

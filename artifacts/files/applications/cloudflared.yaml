@@ -45,4 +45,4 @@ artifacts:
 
 # References:
 # https://attack.mitre.org/techniques/T1572/
-# https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/configure-tunnels/local-management/
+# https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/do-more-with-tunnels/local-management/
