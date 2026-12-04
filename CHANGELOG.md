@@ -77,6 +77,8 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 
+- Fixed `live_response/containers/docker.yaml` and `live_response/containers/podman.yaml` running `network inspect` on container IDs, which always failed with "network not found". Networks are still inspected by the entry that iterates over `network ls`.
+- Fixed `live_response/containers/lxc.yaml` running `lxc` (LXD) commands on systems that only have `lxc-ls` (LXC), and the other way around: each entry now checks for its own tool. `lxc network info` now iterates over the networks (`lxc network list`) instead of the instances.
 - Fixed `live_response/network/ip6tables.yaml` never running, as its condition checked for a command named `ip6table`. Its output files were also renamed from `iptables_*` to `ip6tables_*`, so they no longer collide with the output of `live_response/network/iptables.yaml`.
 - Tar options for reading a file list are now detected at runtime (`-T`, `-I`, `-L` or `-I` after `-cf`), by testing each variant and checking the created package, instead of being chosen by operating system. This fixes packaging on systems where the default `tar` does not match the OS, such as Solaris with GNU tar. The selected option is written to the log.
 - Fixed `--azure-storage-sas-url` transfers failing with HTTP 413 (Request Entity Too Large) for output files larger than 5000 MiB. Files larger than 100 MiB are now uploaded in blocks using Put Block and Put Block List.
