@@ -47,13 +47,6 @@ artifacts:
     command: podman inspect %line%
     output_file: podman_inspect_%line%.txt
   -
-    description: Display detailed information on one or more networks.
-    supported_os: [linux]
-    collector: command
-    foreach: podman container ps --all | sed 1d | awk '{print $1}'
-    command: podman network inspect %line%
-    output_file: podman_network_inspect_%line%.txt
-  -
     description: Display the running processes of all containers.
     supported_os: [linux]
     collector: command
