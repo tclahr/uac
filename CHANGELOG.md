@@ -77,6 +77,7 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 
+- Fixed the system information banner reporting an incorrect memory size on macOS. It now reads `hw.memsize` instead of the legacy 32-bit `hw.physmem`, which reports incorrect values on systems with more than 2 GiB of RAM. Apple Silicon systems no longer show `@ 0 Mhz`, since `hw.cpufrequency` is not available there. Memory size is now reported in MiB (1024 × 1024 bytes) on all operating systems.
 - Fixed `live_response/containers/docker.yaml` and `live_response/containers/podman.yaml` running `network inspect` on container IDs, which always failed with "network not found". Networks are still inspected by the entry that iterates over `network ls`.
 - Fixed `live_response/containers/lxc.yaml` running `lxc` (LXD) commands on systems that only have `lxc-ls` (LXC), and the other way around: each entry now checks for its own tool. `lxc network info` now iterates over the networks (`lxc network list`) instead of the instances.
 - Fixed `live_response/network/ip6tables.yaml` never running, as its condition checked for a command named `ip6table`. Its output files were also renamed from `iptables_*` to `ip6tables_*`, so they no longer collide with the output of `live_response/network/iptables.yaml`.
