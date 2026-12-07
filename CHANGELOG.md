@@ -88,3 +88,5 @@ All notable changes to this project will be documented in this file.
 - Fixed HTTP-based transfers being reported as successful on HTTP errors (e.g. 403, 413) when running in verbose mode, which could lead to the local output file being deleted when `--delete-local-on-successful-transfer` was used.
 
 ### Tools
+
+- Updated `avml` to v0.21.0.
