@@ -12,4 +12,6 @@ artifacts:
     exclude_file_system: [proc, procfs]
     file_type: [d]
     output_file: hidden_directories.txt
-  
+
+# References:
+# https://attack.mitre.org/techniques/T1564/001/

@@ -19,3 +19,6 @@ artifacts:
     path: %user_home%/Applications %user_home%/Library
     path_pattern: ["*/Contents/Info.plist"]
     exclude_nologin_users: true
+
+# References:
+# https://attack.mitre.org/techniques/T1546/016/

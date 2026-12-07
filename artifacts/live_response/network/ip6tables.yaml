@@ -1,5 +1,5 @@
-version: 2.0
-condition: command_exists "ip6table"
+version: 2.1
+condition: command_exists "ip6tables"
 output_directory: /live_response/network
 artifacts:
   -
@@ -7,10 +7,27 @@ artifacts:
     supported_os: [linux]
     collector: command
     command: ip6tables -L -v -n
-    output_file: iptables_-L_-v_-n.txt
+    output_file: ip6tables_-L_-v_-n.txt
   -
     description: Collect firewall rules from nat chain with numerical addresses instead of trying to determine symbolic host, port or user names.
     supported_os: [linux]
     collector: command
     command: ip6tables -t nat -L -v -n
-    output_file: iptables_-t_nat_-L_-v_-n.txt
+    output_file: ip6tables_-t_nat_-L_-v_-n.txt
+  -
+    description: Collect firewall rules from all tables (filter, nat, mangle, raw and security) with packet and byte counters.
+    supported_os: [linux]
+    collector: command
+    condition: command_exists "ip6tables-save"
+    command: ip6tables-save -c
+    output_file: ip6tables-save_-c.txt
+  -
+    description: Collect firewall rules from all tables of the ip6tables legacy backend. On systems where both the legacy and the nftables backends are available, rules can be hidden in the backend that is not used by the default ip6tables command.
+    supported_os: [linux]
+    collector: command
+    condition: command_exists "ip6tables-legacy-save"
+    command: ip6tables-legacy-save -c
+    output_file: ip6tables-legacy-save_-c.txt
+
+# References:
+# https://attack.mitre.org/techniques/T1686/

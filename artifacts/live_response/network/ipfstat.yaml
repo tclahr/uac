@@ -14,3 +14,6 @@ artifacts:
     collector: command
     command: ipfstat -io
     output_file: ipfstat_-io.txt
+
+# References:
+# https://attack.mitre.org/techniques/T1686/

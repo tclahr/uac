@@ -1,0 +1,19 @@
+version: 1.0
+output_directory: /live_response/system
+artifacts:
+  -
+    description: Display the AppArmor status, including the loaded profiles, their mode (enforce, complain, kill, unconfined) and the confined processes. An attacker may disable AppArmor or switch profiles to complain mode to evade defenses.
+    supported_os: [linux]
+    collector: command
+    condition: command_exists "aa-status"
+    command: aa-status
+    output_file: aa-status.txt
+  -
+    description: Display the AppArmor profiles loaded in the kernel and their mode.
+    supported_os: [linux]
+    collector: command
+    command: cat /sys/kernel/security/apparmor/profiles
+    output_file: apparmor_profiles.txt
+
+# References:
+# https://attack.mitre.org/techniques/T1685/

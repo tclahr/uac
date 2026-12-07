@@ -9,3 +9,6 @@ artifacts:
     command: ssh-keygen -P '' -y -f %user_home%/.ssh/%line%
     output_directory: /ssh/private_keys_with_null_passphrases/%user%
     output_file: ssh-keygen_-P_-y_-f_%line%.txt
+
+# References:
+# https://attack.mitre.org/techniques/T1552/004/

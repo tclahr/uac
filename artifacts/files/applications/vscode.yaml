@@ -1,0 +1,56 @@
+version: 1.0
+artifacts:
+  -
+    description: Collect VS Code Remote and Remote Tunnels CLI state and logs. code_tunnel.json shows the name of a registered tunnel, which gives remote access to the host through Microsoft dev tunnels. The token file is not collected.
+    supported_os: [linux, macos]
+    collector: file
+    path: %user_home%/.vscode/cli %user_home%/.vscode-cli
+    name_pattern: ["*.json", "*.log"]
+    exclude_name_pattern: ["token.json"]
+    file_type: [f]
+    max_file_size: 104857600 # 100MB
+    ignore_date_range: true
+    exclude_nologin_users: true
+  -
+    description: Collect VS Code Server logs and settings. VS Code Server is installed on the host when someone connects to it using VS Code Remote-SSH or Remote Tunnels.
+    supported_os: [linux, macos]
+    collector: file
+    path: %user_home%/.vscode-server/data/logs %user_home%/.vscode-server/data/Machine %user_home%/.vscode-server/data/User
+    name_pattern: ["*.log", "*.json"]
+    exclude_path_pattern: ["*/workspaceStorage/*", "*/globalStorage/*"]
+    file_type: [f]
+    max_file_size: 104857600 # 100MB
+    ignore_date_range: true
+    exclude_nologin_users: true
+  -
+    description: Collect the list of installed VS Code extensions (VS Code and VS Code Server). Malicious extensions run with the privileges of the user.
+    supported_os: [linux, macos]
+    collector: file
+    path: %user_home%/.vscode/extensions/extensions.json %user_home%/.vscode-server/extensions/extensions.json %user_home%/.vscode-insiders/extensions/extensions.json %user_home%/.vscode-server-insiders/extensions/extensions.json
+    ignore_date_range: true
+    exclude_nologin_users: true
+  -
+    description: Collect VS Code logs and user settings, including the Remote Tunnels service log.
+    supported_os: [linux]
+    collector: file
+    path: %user_home%/.config/Code/logs %user_home%/.config/Code/User
+    name_pattern: ["*.log", "settings.json", "keybindings.json"]
+    exclude_path_pattern: ["*/workspaceStorage/*", "*/globalStorage/*", "*/History/*"]
+    file_type: [f]
+    max_file_size: 104857600 # 100MB
+    exclude_nologin_users: true
+  -
+    description: Collect VS Code logs and user settings, including the Remote Tunnels service log.
+    supported_os: [macos]
+    collector: file
+    path: %user_home%/Library/"Application Support"/Code/logs %user_home%/Library/"Application Support"/Code/User
+    name_pattern: ["*.log", "settings.json", "keybindings.json"]
+    exclude_path_pattern: ["*/workspaceStorage/*", "*/globalStorage/*", "*/History/*"]
+    file_type: [f]
+    max_file_size: 104857600 # 100MB
+    exclude_nologin_users: true
+
+# References:
+# https://attack.mitre.org/techniques/T1176/002/
+# https://attack.mitre.org/techniques/T1219/001/
+# https://code.visualstudio.com/docs/remote/tunnels

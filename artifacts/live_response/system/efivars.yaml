@@ -1,0 +1,13 @@
+version: 1.0
+output_directory: /live_response/system
+artifacts:
+  -
+    description: List the UEFI variables (boot entries, Secure Boot and MOK variables). Also shows whether the system was booted in UEFI mode.
+    supported_os: [linux]
+    collector: command
+    command: ls -la /sys/firmware/efi/efivars
+    output_file: ls_-la_sys_firmware_efi_efivars.txt
+
+# References:
+# https://attack.mitre.org/techniques/T1542/001/
+# https://attack.mitre.org/techniques/T1542/003/

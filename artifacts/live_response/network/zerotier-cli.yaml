@@ -1,0 +1,25 @@
+version: 1.0
+condition: command_exists "zerotier-cli"
+output_directory: /live_response/network
+artifacts:
+  -
+    description: Display the ZeroTier node ID, version and status.
+    supported_os: [all]
+    collector: command
+    command: zerotier-cli info
+    output_file: zerotier-cli_info.txt
+  -
+    description: List the ZeroTier networks joined by this node, with the assigned addresses.
+    supported_os: [all]
+    collector: command
+    command: zerotier-cli listnetworks
+    output_file: zerotier-cli_listnetworks.txt
+  -
+    description: List the ZeroTier peers of this node, with their addresses and latency.
+    supported_os: [all]
+    collector: command
+    command: zerotier-cli listpeers
+    output_file: zerotier-cli_listpeers.txt
+
+# References:
+# https://attack.mitre.org/techniques/T1572/

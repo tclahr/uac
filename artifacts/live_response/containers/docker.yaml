@@ -47,13 +47,6 @@ artifacts:
     command: docker inspect %line%
     output_file: docker_inspect_%line%.txt
   -
-    description: Display detailed information on one or more networks.
-    supported_os: [linux, macos]
-    collector: command
-    foreach: docker container ps --all | sed 1d | awk '{print $1}'
-    command: docker network inspect %line%
-    output_file: docker_network_inspect_%line%.txt
-  -
     description: Display the running processes of all containers.
     supported_os: [linux, macos]
     collector: command
@@ -100,3 +93,9 @@ artifacts:
     foreach: docker container ps --all | sed 1d | awk '{print $1}'
     command: docker stats --no-stream --no-trunc %line%
     output_file: docker_stats_%line%.txt
+
+# References:
+# https://attack.mitre.org/techniques/T1610/
+# https://attack.mitre.org/techniques/T1612/
+# https://attack.mitre.org/techniques/T1611/
+# https://attack.mitre.org/techniques/T1543/005/

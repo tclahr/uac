@@ -6,7 +6,7 @@
 # Arguments:
 #   string operating_system: operating system name
 # Returns:
-#   integer: memory size in megabytes
+#   integer: memory size in mebibytes (MiB)
 _get_memory_size()
 {
   __gms_operating_system="${1:-}"
@@ -16,14 +16,23 @@ _get_memory_size()
       prtconf | awk '/^Memory Size:/ {print $3}'
       ;;
     "esxi")
-      esxcli hardware memory get | awk '/Physical Memory:/ {print int($3 / 1000 / 1000)}'
+      esxcli hardware memory get | awk '/Physical Memory:/ {print int($3 / 1024 / 1024)}'
       ;;
-    "freebsd"|"macos"|"netbsd"|"netscaler"|"openbsd")
+    "freebsd"|"netbsd"|"netscaler"|"openbsd")
       __gms_memory_size=`sysctl -n hw.physmem` # in bytes
-      expr "${__gms_memory_size}" / 1000 / 1000
+      expr "${__gms_memory_size}" / 1024 / 1024
+      ;;
+    "macos")
+      # hw.physmem is the legacy 32-bit HW_PHYSMEM OID and reports incorrect
+      # values on systems with more than 2 GiB of RAM. Use hw.memsize instead.
+      __gms_memory_size=`sysctl -n hw.memsize 2>/dev/null`
+      if [ -z "${__gms_memory_size}" ]; then # very old macOS releases
+        __gms_memory_size=`sysctl -n hw.physmem`
+      fi
+      expr "${__gms_memory_size}" / 1024 / 1024
       ;;
     "linux")
-      awk '/^MemTotal:/ {print int($2 / 1000)}' /proc/meminfo
+      awk '/^MemTotal:/ {print int($2 / 1024)}' /proc/meminfo
       ;;
     "solaris")
       prtconf | awk '/^Memory size:/ {print $3}'

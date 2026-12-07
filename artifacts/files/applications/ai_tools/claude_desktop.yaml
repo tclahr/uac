@@ -21,3 +21,7 @@ artifacts:
     file_type: [f]
     ignore_date_range: true
     exclude_nologin_users: true
+
+# References:
+# https://attack.mitre.org/techniques/T1552/001/
+# https://attack.mitre.org/techniques/T1176/

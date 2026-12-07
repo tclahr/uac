@@ -7,3 +7,6 @@ artifacts:
     path: %user_home%/.dropbox
     ignore_date_range: true
     exclude_nologin_users: true
+
+# References:
+# https://attack.mitre.org/techniques/T1567/002/

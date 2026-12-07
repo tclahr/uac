@@ -6,3 +6,7 @@ artifacts:
     collector: file
     path: /var/lib/NetworkManager
     ignore_date_range: true
+
+# References:
+# https://attack.mitre.org/techniques/T1546/
+# https://www.elastic.co/security-labs/the-grand-finale-on-linux-persistence

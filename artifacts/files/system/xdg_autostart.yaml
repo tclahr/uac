@@ -17,4 +17,5 @@ artifacts:
     path: %user_home%/.config/autostart-scripts
 
 # References:
+# https://attack.mitre.org/techniques/T1547/013/
 # https://www.elastic.co/security-labs/primer-on-persistence-mechanisms

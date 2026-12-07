@@ -32,3 +32,7 @@ artifacts:
     command: bpftool prog dump jited name "%line%"
     output_directory: /live_response/system/ebpf/%line%
     output_file: jited.txt
+
+# References:
+# https://attack.mitre.org/techniques/T1014/
+# https://attack.mitre.org/techniques/T1205/002/

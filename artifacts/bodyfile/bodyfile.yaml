@@ -8,4 +8,7 @@ artifacts:
     path: /
     exclude_file_system: [proc, procfs]
     output_file: bodyfile.txt
-  
+
+# References:
+# https://attack.mitre.org/techniques/T1070/006/
+# https://web.archive.org/web/20250114185751/http://wiki.sleuthkit.org/index.php?title=Body_file

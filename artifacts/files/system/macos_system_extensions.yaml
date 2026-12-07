@@ -1,0 +1,11 @@
+version: 1.0
+artifacts:
+  -
+    description: Collect the system extensions database, which records each installed system extension, its team ID and its state over time.
+    supported_os: [macos]
+    collector: file
+    path: /Library/SystemExtensions/db.plist
+    ignore_date_range: true
+
+# References:
+# https://attack.mitre.org/techniques/T1547/006/

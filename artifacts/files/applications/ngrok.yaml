@@ -1,0 +1,24 @@
+version: 1.0
+artifacts:
+  -
+    description: Collect ngrok configuration files. They contain the authtoken that identifies the ngrok account (often the attacker's), and the tunnels and endpoints defined.
+    supported_os: [all]
+    collector: file
+    path: %user_home%/.config/ngrok %user_home%/.ngrok2 %user_home%/.local/share/ngrok
+    name_pattern: ["*.yml", "*.yaml", "*.log"]
+    file_type: [f]
+    max_file_size: 104857600 # 100MB
+    ignore_date_range: true
+  -
+    description: Collect ngrok configuration files.
+    supported_os: [macos]
+    collector: file
+    path: %user_home%/Library/"Application Support"/ngrok
+    name_pattern: ["*.yml", "*.yaml", "*.log"]
+    file_type: [f]
+    max_file_size: 104857600 # 100MB
+    ignore_date_range: true
+
+# References:
+# https://attack.mitre.org/techniques/T1572/
+# https://ngrok.com/docs/gateway/agent/config

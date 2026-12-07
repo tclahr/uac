@@ -1,4 +1,4 @@
-version: 3.0
+version: 3.1
 condition: command_exists "iptables"
 output_directory: /live_response/network
 artifacts:
@@ -14,3 +14,20 @@ artifacts:
     collector: command
     command: iptables -t nat -L -v -n
     output_file: iptables_-t_nat_-L_-v_-n.txt
+  -
+    description: Collect firewall rules from all tables (filter, nat, mangle, raw and security) with packet and byte counters.
+    supported_os: [linux]
+    collector: command
+    condition: command_exists "iptables-save"
+    command: iptables-save -c
+    output_file: iptables-save_-c.txt
+  -
+    description: Collect firewall rules from all tables of the iptables legacy backend. On systems where both the legacy and the nftables backends are available, rules can be hidden in the backend that is not used by the default iptables command.
+    supported_os: [linux]
+    collector: command
+    condition: command_exists "iptables-legacy-save"
+    command: iptables-legacy-save -c
+    output_file: iptables-legacy-save_-c.txt
+
+# References:
+# https://attack.mitre.org/techniques/T1686/

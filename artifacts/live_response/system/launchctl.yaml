@@ -8,3 +8,8 @@ artifacts:
     collector: command
     command: launchctl list
     output_file: launchctl_list.txt
+
+# References:
+# https://attack.mitre.org/techniques/T1543/001/
+# https://attack.mitre.org/techniques/T1543/004/
+# https://attack.mitre.org/techniques/T1569/001/

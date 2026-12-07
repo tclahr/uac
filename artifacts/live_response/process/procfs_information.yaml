@@ -1,4 +1,4 @@
-version: 2.2
+version: 2.3
 output_directory: /live_response/process
 artifacts:
   -
@@ -445,12 +445,6 @@ artifacts:
     command: ls -l /proc/[0-9]*/path/a.out
     output_file: running_processes_full_paths.txt
   -
-    description: Collect the path to the current working directory of the process.
-    supported_os: [solaris]
-    collector: command
-    command: ls -l /proc/[0-9]*/cwd
-    output_file: ls_-l_proc_pid_cwd.txt
-  -
     description: Collect the list of files which the process has open.
     supported_os: [solaris]
     collector: command
@@ -467,6 +461,14 @@ artifacts:
     command: pfiles -F %line%
     output_directory: /live_response/process/proc/%line%
     output_file: pfiles.txt
+  -
+    description: Collect the path names of the files which the process has open, including the current working directory, root directory and executable.
+    supported_os: [solaris]
+    collector: command
+    foreach: for pid in /proc/[0-9]*; do echo ${pid} | sed -e 's:/proc/::'; done
+    command: ls -l /proc/%line%/path
+    output_directory: /live_response/process/proc/%line%
+    output_file: path.txt
   # solaris: strings available
   -
     description: Collect command line arguments for a process.
@@ -559,4 +561,7 @@ artifacts:
     command: strings.sh /proc/%line%/status
     output_directory: /live_response/process/proc/%line%
     output_file: status.txt
-    
+
+# References:
+# https://attack.mitre.org/techniques/T1036/005/
+# https://attack.mitre.org/techniques/T1036/011/

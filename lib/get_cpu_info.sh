@@ -46,8 +46,13 @@ _get_cpu_info()
     "macos")
       __gci_cpu_type=`sysctl -n machdep.cpu.brand_string | sed -e 's|^ *||' -e 's| *$||'`
       __gci_cores=`sysctl -n hw.physicalcpu`
-      __gci_clock_speed=`sysctl -n hw.cpufrequency | awk '{print int($1/1000000)}'`
-      __gci_return_string="${__gci_cpu_type:-Unknown} @ ${__gci_clock_speed:-0} Mhz (Cores: ${__gci_cores:-0})"
+      __gci_clock_speed=`sysctl -n hw.cpufrequency 2>/dev/null | awk '{print int($1/1000000)}'`
+      if [ -n "${__gci_clock_speed}" ] && [ "${__gci_clock_speed}" -gt 0 ] 2>/dev/null; then
+        __gci_return_string="${__gci_cpu_type:-Unknown} @ ${__gci_clock_speed} Mhz (Cores: ${__gci_cores:-0})"
+      else
+        # Apple Silicon does not expose hw.cpufrequency.
+        __gci_return_string="${__gci_cpu_type:-Unknown} (Cores: ${__gci_cores:-0})"
+      fi
       ;;
     "netscaler")
       __gci_cpu_type=`sysctl -n hw.model | sed -e 's|^ *||' -e 's| *$||'`

@@ -8,3 +8,6 @@ artifacts:
     collector: command
     command: inetadm
     output_file: inetadm.txt
+
+# References:
+# https://attack.mitre.org/techniques/T1543/

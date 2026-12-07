@@ -29,5 +29,6 @@ artifacts:
     foreach: qm list | sed -e '1d' | awk '{print $1}'
     command: qm showcmd %line%
     output_file: qm_showcmd_%line%.txt
-  
- 
+
+# References:
+# https://attack.mitre.org/techniques/T1564/006/

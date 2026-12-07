@@ -21,3 +21,6 @@ artifacts:
     foreach: VBoxManage list vms | sed -e 's:.*{::' -e 's:}::'
     command: VBoxManage showvminfo %line%
     output_file: VBoxManage_showvminfo_%line%.txt
+
+# References:
+# https://attack.mitre.org/techniques/T1564/006/

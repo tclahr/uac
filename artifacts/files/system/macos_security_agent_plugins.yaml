@@ -1,0 +1,13 @@
+version: 1.0
+artifacts:
+  -
+    description: Collect authorization plugins (SecurityAgentPlugins). They are loaded by the system at login and can capture the user's password or run code as root.
+    supported_os: [macos]
+    collector: file
+    path: /Library/Security/SecurityAgentPlugins
+    file_type: [f, l]
+    max_file_size: 52428800 # 50MB
+    ignore_date_range: true
+
+# References:
+# https://attack.mitre.org/techniques/T1556/

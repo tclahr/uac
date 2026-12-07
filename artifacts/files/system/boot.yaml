@@ -18,4 +18,5 @@ artifacts:
     path: /etc/default/grub /etc/default/grub.d /etc/grub.d
 
 # References:
+# https://attack.mitre.org/techniques/T1542/003/
 # https://www.elastic.co/security-labs/the-grand-finale-on-linux-persistence

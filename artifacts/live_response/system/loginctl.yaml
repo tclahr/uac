@@ -9,3 +9,6 @@ artifacts:
     command: loginctl user-status %user%
     output_file: loginctl_user-status_%user%.txt
     exclude_nologin_users: true
+
+# References:
+# https://attack.mitre.org/techniques/T1078/

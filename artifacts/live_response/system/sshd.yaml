@@ -1,0 +1,44 @@
+version: 1.1
+output_directory: /live_response/system
+artifacts:
+  -
+    description: Display the effective sshd configuration, after Include files and defaults are applied. Shows settings abused for persistence such as AuthorizedKeysFile, AuthorizedKeysCommand, PermitRootLogin and PermitUserEnvironment.
+    supported_os: [freebsd, linux, macos, netbsd, openbsd]
+    collector: command
+    condition: command_exists "sshd" && sshd -T >/dev/null 2>&1
+    command: sshd -T
+    output_file: sshd_-T.txt
+  -
+    description: Display the effective sshd configuration, after Include files and defaults are applied. Shows settings abused for persistence such as AuthorizedKeysFile, AuthorizedKeysCommand, PermitRootLogin and PermitUserEnvironment.
+    supported_os: [esxi]
+    collector: command
+    condition: ls /usr/lib/vmware/openssh/bin/sshd
+    command: /usr/lib/vmware/openssh/bin/sshd -T
+    output_file: sshd_-T.txt
+  -
+    description: Display the effective sshd configuration, after Include files and defaults are applied. Shows settings abused for persistence such as AuthorizedKeysFile, AuthorizedKeysCommand, PermitRootLogin and PermitUserEnvironment.
+    supported_os: [netscaler]
+    collector: command
+    condition: command_exists "sshd"
+    command: sshd -T -f /etc/sshd_config
+    output_file: sshd_-T.txt
+  -
+    description: Display the effective sshd configuration, after Include files and defaults are applied. Shows settings abused for persistence such as AuthorizedKeysFile, AuthorizedKeysCommand, PermitRootLogin and PermitUserEnvironment.
+    supported_os: [solaris]
+    collector: command
+    condition: /usr/lib/ssh/sshd -T >/dev/null 2>&1
+    command: /usr/lib/ssh/sshd -T
+    output_file: sshd_-T.txt
+  -
+    description: Display the effective sshd configuration for each user, applying the Match blocks that only take effect for a given user (e.g. a Match User block that sets a different AuthorizedKeysFile).
+    supported_os: [freebsd, linux, macos, netbsd, openbsd]
+    collector: command
+    condition: sshd -T >/dev/null 2>&1 && cat /etc/ssh/sshd_config /etc/ssh/sshd_config.d/* /usr/local/etc/ssh/sshd_config 2>/dev/null | grep -i -q -E "^[[:space:]]*Match[[:space:]]"
+    command: sshd -T -C user=%user%,host=localhost,addr=127.0.0.1
+    output_directory: /live_response/system/sshd
+    output_file: sshd_-T_-C_user_%user%.txt
+    exclude_nologin_users: true
+
+# References:
+# https://attack.mitre.org/techniques/T1098/004/
+# https://man.openbsd.org/sshd#T

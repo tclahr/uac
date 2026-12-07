@@ -5,3 +5,6 @@ artifacts:
     supported_os: [linux]
     collector: file
     path: /var/run/utmp
+
+# References:
+# https://attack.mitre.org/techniques/T1078/

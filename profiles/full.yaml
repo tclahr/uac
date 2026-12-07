@@ -24,8 +24,10 @@ artifacts:
   - live_response/storage/*
   - live_response/containers/*
   - live_response/vms/*
+  - !live_response/logs/*
   - chkrootkit/*
   - hash_executables/hash_executables.yaml
+  - hash_executables/pam_nss_modules.yaml
   - system/bodyfile2filelists.yaml
   - system/*
   - ssh/*
@@ -34,4 +36,4 @@ artifacts:
   - files/*
   - !files/browsers/cache.yaml
   - !files/system/trash.yaml
-  
+  - !webserver/*

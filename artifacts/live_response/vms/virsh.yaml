@@ -75,3 +75,6 @@ artifacts:
     collector: command
     command: virsh pool-list --all
     output_file: virsh_pool-list_--all.txt
+
+# References:
+# https://attack.mitre.org/techniques/T1564/006/

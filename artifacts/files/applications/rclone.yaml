@@ -6,4 +6,9 @@ artifacts:
     collector: file
     path: %user_home%/.config/rclone
     exclude_nologin_users: true
-  
+
+# References:
+# https://attack.mitre.org/techniques/T1567/002/
+# https://attack.mitre.org/techniques/T1048/
+# https://attack.mitre.org/techniques/T1552/001/
+# https://rclone.org/docs/

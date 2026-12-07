@@ -8,3 +8,6 @@ artifacts:
     collector: command
     command: pfctl -s all
     output_file: pfctl_-s_all.txt
+
+# References:
+# https://attack.mitre.org/techniques/T1686/

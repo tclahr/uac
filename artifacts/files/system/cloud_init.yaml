@@ -1,0 +1,23 @@
+version: 1.0
+artifacts:
+  -
+    description: Collect cloud-init scripts. Scripts in the per-boot, per-instance and per-once directories run automatically at boot, a persistence mechanism.
+    supported_os: [freebsd, linux, netbsd, openbsd]
+    collector: file
+    path: /var/lib/cloud/scripts
+    file_type: [f]
+    max_file_size: 10485760 # 10MB
+    ignore_date_range: true
+  -
+    description: Collect cloud-init instance data (user-data, vendor-data, generated scripts, semaphore files showing which modules ran and when) and the cloud-init data directory.
+    supported_os: [freebsd, linux, netbsd, openbsd]
+    collector: file
+    path: /var/lib/cloud/instances /var/lib/cloud/data
+    exclude_name_pattern: ["obj.pkl"]
+    file_type: [f]
+    max_file_size: 10485760 # 10MB
+    ignore_date_range: true
+
+# References:
+# https://attack.mitre.org/techniques/T1037/
+# https://docs.cloud-init.io/en/latest/reference/base_config_reference.html

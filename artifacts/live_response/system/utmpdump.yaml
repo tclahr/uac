@@ -2,8 +2,6 @@ version: 1.0
 condition: command_exists "utmpdump"
 output_directory: /live_response/system
 artifacts:
-# utmpdump might be useful for detecting log file tampering.
-# Reference: https://sandflysecurity.com/blog/using-linux-utmpdump-for-forensics-and-detecting-log-file-tampering/
   -
     description: List utmp and wtmp files.
     supported_os: [linux]
@@ -37,3 +35,7 @@ artifacts:
     foreach: cat "%temp_directory%/live_response/system/utmpdump_compressed_utmp_wtmp_files.txt"
     command: zcat "%line%" | utmpdump
     output_file: utmpdump_%line%.txt
+
+# References:
+# https://attack.mitre.org/techniques/T1078/
+# https://sandflysecurity.com/blog/using-linux-utmpdump-for-forensics-and-detecting-log-file-tampering/

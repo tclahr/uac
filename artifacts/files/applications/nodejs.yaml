@@ -1,0 +1,11 @@
+version: 1.0
+artifacts:
+  -
+    description: Collect Node.js REPL history files. They show the commands run by the user, such as queries used to dump or change data.
+    supported_os: [all]
+    collector: file
+    path: %user_home%/.node_repl_history
+
+# References:
+# https://attack.mitre.org/techniques/T1005/
+# https://attack.mitre.org/techniques/T1552/003/

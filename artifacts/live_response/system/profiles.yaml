@@ -1,0 +1,20 @@
+version: 1.0
+condition: command_exists "profiles"
+output_directory: /live_response/system
+artifacts:
+  -
+    description: Display all installed configuration profiles and their payloads. A malicious profile can install a root certificate, set a proxy or DNS server, or change security settings.
+    supported_os: [macos]
+    collector: command
+    command: profiles show -all
+    output_file: profiles_show_-all.txt
+  -
+    description: Display the MDM enrollment status, including the MDM server the device is enrolled with.
+    supported_os: [macos]
+    collector: command
+    command: profiles status -type enrollment
+    output_file: profiles_status_-type_enrollment.txt
+
+# References:
+# https://attack.mitre.org/techniques/T1553/004/
+# https://attack.mitre.org/techniques/T1685/

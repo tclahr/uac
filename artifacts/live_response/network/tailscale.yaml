@@ -1,0 +1,32 @@
+version: 1.0
+condition: command_exists "tailscale"
+output_directory: /live_response/network
+artifacts:
+  -
+    description: Display the Tailscale version.
+    supported_os: [all]
+    collector: command
+    command: tailscale version
+    output_file: tailscale_version.txt
+  -
+    description: Display the Tailscale connection status, including the logged in account and the peers of the tailnet.
+    supported_os: [all]
+    collector: command
+    command: tailscale status
+    output_file: tailscale_status.txt
+  -
+    description: Display the Tailscale connection status in JSON format, including the logged in account, the peers of the tailnet and their last seen time.
+    supported_os: [all]
+    collector: command
+    command: tailscale status --json
+    output_file: tailscale_status_--json.txt
+  -
+    description: Display the Tailscale preferences, including the control server URL (e.g. a self-hosted Headscale server), the advertised routes and the exit node.
+    supported_os: [all]
+    collector: command
+    command: tailscale debug prefs
+    output_file: tailscale_debug_prefs.txt
+
+# References:
+# https://attack.mitre.org/techniques/T1572/
+# https://attack.mitre.org/techniques/T1133/

@@ -1,0 +1,56 @@
+version: 1.0
+output_directory: /live_response/system
+artifacts:
+  -
+    description: Display the kernel functions that currently have ftrace callbacks attached. LKM rootkits (e.g. PUMAKIT, Reptile, Diamorphine variants) use ftrace to hook syscalls and kernel functions, and the callback owner is usually shown next to each function.
+    supported_os: [linux]
+    collector: command
+    foreach: for dir in /sys/kernel/tracing /sys/kernel/debug/tracing; do if [ -f "${dir}/enabled_functions" ]; then echo "${dir}"; break; fi; done
+    command: cat "%line%/enabled_functions"
+    output_file: ftrace_enabled_functions.txt
+  -
+    description: Display the kernel functions that have had ftrace callbacks attached at any time since boot, even if they were removed later (kernel 6.4 or later).
+    supported_os: [linux]
+    collector: command
+    foreach: for dir in /sys/kernel/tracing /sys/kernel/debug/tracing; do if [ -f "${dir}/touched_functions" ]; then echo "${dir}"; break; fi; done
+    command: cat "%line%/touched_functions"
+    output_file: ftrace_touched_functions.txt
+  -
+    description: Display the dynamic kprobe events. Rootkits and malicious eBPF tools can use kprobes to hook kernel functions.
+    supported_os: [linux]
+    collector: command
+    foreach: for dir in /sys/kernel/tracing /sys/kernel/debug/tracing; do if [ -f "${dir}/kprobe_events" ]; then echo "${dir}"; break; fi; done
+    command: cat "%line%/kprobe_events"
+    output_file: ftrace_kprobe_events.txt
+  -
+    description: Display the dynamic uprobe events, which can be used to hook user space functions (e.g. to steal credentials from sshd or sudo).
+    supported_os: [linux]
+    collector: command
+    foreach: for dir in /sys/kernel/tracing /sys/kernel/debug/tracing; do if [ -f "${dir}/uprobe_events" ]; then echo "${dir}"; break; fi; done
+    command: cat "%line%/uprobe_events"
+    output_file: ftrace_uprobe_events.txt
+  -
+    description: Display all registered kprobes, including the ones registered by kernel modules.
+    supported_os: [linux]
+    collector: command
+    command: cat /sys/kernel/debug/kprobes/list
+    output_file: kprobes_list.txt
+  -
+    description: Display the number of traceable functions per kernel module, from the ftrace available_filter_functions file. A module that is listed here but not in /proc/modules or /sys/module may have been hidden by an LKM rootkit, as hiding a module from the module list does not remove its ftrace records.
+    supported_os: [linux]
+    collector: command
+    foreach: for dir in /sys/kernel/tracing /sys/kernel/debug/tracing; do if [ -f "${dir}/available_filter_functions" ]; then echo "${dir}"; break; fi; done
+    command: awk 'NF > 1 && substr($2, 1, 1) == "[" { print $2 }' "%line%/available_filter_functions" | sort | uniq -c
+    output_file: ftrace_available_filter_functions_modules.txt
+  -
+    description: Display the kernel modules that own symbols in /proc/kallsyms (compare with /proc/modules and /sys/module).
+    supported_os: [linux]
+    collector: command
+    command: awk 'substr($4, 1, 1) == "[" { print $4 }' /proc/kallsyms | sort | uniq -c
+    output_file: kallsyms_modules.txt
+
+# References:
+# https://attack.mitre.org/techniques/T1014/
+# https://attack.mitre.org/techniques/T1547/006/
+# https://docs.kernel.org/trace/ftrace.html
+# https://www.elastic.co/security-labs/declawing-pumakit

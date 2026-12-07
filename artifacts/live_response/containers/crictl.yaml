@@ -1,0 +1,54 @@
+version: 1.0
+condition: command_exists "crictl"
+output_directory: /live_response/containers/crictl
+artifacts:
+  -
+    description: Display the container runtime (CRI) version.
+    supported_os: [linux]
+    collector: command
+    command: crictl version
+    output_file: crictl_version.txt
+  -
+    description: Display the container runtime (CRI) information and configuration.
+    supported_os: [linux]
+    collector: command
+    command: crictl info
+    output_file: crictl_info.txt
+  -
+    description: List all containers, including the stopped ones.
+    supported_os: [linux]
+    collector: command
+    command: crictl ps --all
+    output_file: crictl_ps_--all.txt
+  -
+    description: List all pods.
+    supported_os: [linux]
+    collector: command
+    command: crictl pods
+    output_file: crictl_pods.txt
+  -
+    description: List all images.
+    supported_os: [linux]
+    collector: command
+    command: crictl images --digests
+    output_file: crictl_images_--digests.txt
+  -
+    description: Display the status and configuration of each container.
+    supported_os: [linux]
+    collector: command
+    foreach: crictl ps --all --quiet
+    command: crictl inspect %line%
+    output_directory: /live_response/containers/crictl/containers
+    output_file: crictl_inspect_%line%.txt
+  -
+    description: Display the status and configuration of each pod.
+    supported_os: [linux]
+    collector: command
+    foreach: crictl pods --quiet
+    command: crictl inspectp %line%
+    output_directory: /live_response/containers/crictl/pods
+    output_file: crictl_inspectp_%line%.txt
+
+# References:
+# https://attack.mitre.org/techniques/T1610/
+# https://github.com/kubernetes-sigs/cri-tools/blob/master/docs/crictl.md

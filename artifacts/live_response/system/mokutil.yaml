@@ -1,0 +1,32 @@
+version: 1.0
+condition: command_exists "mokutil"
+output_directory: /live_response/system
+artifacts:
+  -
+    description: Display the Secure Boot state.
+    supported_os: [linux]
+    collector: command
+    command: mokutil --sb-state
+    output_file: mokutil_--sb-state.txt
+  -
+    description: List the enrolled Machine Owner Keys (MOK). An unexpected key allows a malicious boot loader or kernel module signed with it to be loaded with Secure Boot enabled.
+    supported_os: [linux]
+    collector: command
+    command: mokutil --list-enrolled
+    output_file: mokutil_--list-enrolled.txt
+  -
+    description: List the Machine Owner Keys (MOK) pending enrollment on the next reboot.
+    supported_os: [linux]
+    collector: command
+    command: mokutil --list-new
+    output_file: mokutil_--list-new.txt
+  -
+    description: List the Machine Owner Keys (MOK) pending deletion on the next reboot.
+    supported_os: [linux]
+    collector: command
+    command: mokutil --list-delete
+    output_file: mokutil_--list-delete.txt
+
+# References:
+# https://attack.mitre.org/techniques/T1542/003/
+# https://attack.mitre.org/techniques/T1553/006/

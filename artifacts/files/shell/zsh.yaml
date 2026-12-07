@@ -33,3 +33,10 @@ artifacts:
     collector: file
     path: %temp_directory%/files/shell/zsh_histfile.txt
     is_file_list: true
+
+# References:
+# https://attack.mitre.org/techniques/T1552/003/
+# https://attack.mitre.org/techniques/T1546/004/
+# https://attack.mitre.org/techniques/T1070/003/
+# https://attack.mitre.org/techniques/T1690/
+# https://www.elastic.co/security-labs/primer-on-persistence-mechanisms

@@ -18,3 +18,6 @@ artifacts:
     collector: file
     path: %user_home%/.aspera/connect/var/asperaconnect.data
     exclude_nologin_users: true
+
+# References:
+# https://attack.mitre.org/techniques/T1048/

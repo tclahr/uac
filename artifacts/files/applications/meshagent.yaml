@@ -1,0 +1,15 @@
+version: 1.0
+artifacts:
+  -
+    description: Collect MeshCentral agent (MeshAgent) configuration and log files. The .msh file contains the URL of the MeshCentral server the agent connects to. The agent database (.db), which holds the agent keys, is not collected.
+    supported_os: [freebsd, linux, macos]
+    collector: file
+    path: /usr/local/mesh_services /usr/local/mesh /opt/meshagent
+    name_pattern: ["*.msh", "*.log", "*.txt"]
+    file_type: [f]
+    max_file_size: 104857600 # 100MB
+    ignore_date_range: true
+
+# References:
+# https://attack.mitre.org/techniques/T1219/002/
+# https://docs.meshcentral.com/meshcentral/agents/

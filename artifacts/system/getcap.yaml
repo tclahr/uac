@@ -1,8 +1,6 @@
 version: 3.0
 condition: command_exists "getcap"
 output_directory: /system
-# abuse process capabilities
-# ref: https://www.elastic.co/security-labs/sequel-on-persistence-mechanisms
 artifacts:
   -
     description: List all files with Linux capabilities.
@@ -13,3 +11,7 @@ artifacts:
     file_type: [f]
     command: getcap
     output_file: getcap.txt
+
+# References:
+# https://attack.mitre.org/techniques/T1548/
+# https://www.elastic.co/security-labs/sequel-on-persistence-mechanisms

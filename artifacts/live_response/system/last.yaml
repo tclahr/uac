@@ -82,3 +82,6 @@ artifacts:
     foreach: cat "%temp_directory%/live_response/system/last_compressed_utmp_wtmp_files.txt"
     command: zcat "%line%" | last
     output_file: last_-f_%line%.txt
+
+# References:
+# https://attack.mitre.org/techniques/T1078/

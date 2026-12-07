@@ -20,4 +20,5 @@ artifacts:
     exclude_nologin_users: true
 
 # References:
+# https://attack.mitre.org/techniques/T1219/002/
 # https://github.com/rustdesk/rustdesk/wiki/FAQ#access-logs

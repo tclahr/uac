@@ -20,4 +20,6 @@ artifacts:
     collector: command
     command: who -T
     output_file: who_-T.txt
-  
+
+# References:
+# https://attack.mitre.org/techniques/T1078/

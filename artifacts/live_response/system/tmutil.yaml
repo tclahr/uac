@@ -26,4 +26,6 @@ artifacts:
     collector: command
     command: tmutil listlocalsnapshotdates %mount_point%
     output_file: tmutil_listlocalsnapshotdates.txt
-  
+
+# References:
+# https://attack.mitre.org/techniques/T1490/

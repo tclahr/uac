@@ -69,3 +69,6 @@ artifacts:
     path: %temp_directory%/process/hash_running_processes_full_paths.txt
     is_file_list: true
     output_file: hash_running_processes
+
+# References:
+# https://attack.mitre.org/techniques/T1036/005/

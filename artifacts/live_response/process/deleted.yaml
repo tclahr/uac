@@ -81,3 +81,7 @@ artifacts:
     foreach: ls -l /proc/[0-9]*/path/a.out | grep -E "a\.out$" | awk -F"/proc/|/path/" '{print $2}'
     command: dd if=/proc/%line%/object/a.out of=recovered_a.out bs=1024 count=20000
     output_directory: /live_response/process/proc/%line%
+
+# References:
+# https://attack.mitre.org/techniques/T1070/004/
+# https://attack.mitre.org/techniques/T1620/
