@@ -29,7 +29,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: tclahr/ushunit
-          ref: main
+          ref: v2.0.1
           path: ushunit
 
       - name: Checkout uac-tests repository
