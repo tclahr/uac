@@ -1,0 +1,28 @@
+version: 1.0
+
+artifacts:
+  -
+    description: Collect Aider CLI global configuration, model metadata, and fallback chat/input/LLM history files.
+    supported_os: [linux, macos]
+    collector: file
+    path: %user_home%
+    name_pattern: [".aider.conf.yml", ".aider.model.settings.yml", ".aider.model.metadata.json", ".aider.chat.history.md", ".aider.input.history", ".aider.llm.history", ".aiderignore"]
+    max_depth: 1
+    file_type: [f]
+    ignore_date_range: true
+    exclude_nologin_users: true
+  -
+    description: Collect Aider user directory (install metadata, oauth keys, analytics, and helper configs).
+    supported_os: [linux, macos]
+    collector: file
+    path: %user_home%/.aider
+    name_pattern: ["*.json", "*.jsonl", "*.yml", "*.yaml", "*.env", "*.md", "*.txt", "*.log"]
+    file_type: [f]
+    exclude_path_pattern: ["*/.git/*", "*/node_modules/*", "*/__pycache__/*"]
+    max_file_size: 1g
+    ignore_date_range: true
+    exclude_nologin_users: true
+
+# References:
+# https://aider.chat/docs/config/aider_conf.html
+# https://attack.mitre.org/techniques/T1552/001/

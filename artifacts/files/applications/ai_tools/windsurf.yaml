@@ -1,0 +1,39 @@
+version: 1.0
+
+artifacts:
+  -
+    description: Collect Windsurf Codeium data - MCP config, global rules/memories, skills, and Cascade session stores.
+    supported_os: [linux, macos]
+    collector: file
+    path: %user_home%/.codeium/windsurf
+    name_pattern: ["*.json", "*.jsonl", "*.pb", "*.db", "*.sqlite", "*.sqlite3", "*.md", "*.txt", "*.yaml", "*.yml", "*.log", "mcp_config.json"]
+    file_type: [f]
+    exclude_path_pattern: ["*/.git/*", "*/node_modules/*", "*/__pycache__/*"]
+    max_file_size: 2g
+    ignore_date_range: true
+    exclude_nologin_users: true
+  -
+    description: Collect Windsurf IDE settings, global/workspace storage, file History and logs (macOS).
+    supported_os: [macos]
+    collector: file
+    path: %user_home%/Library/"Application Support"/Windsurf/User %user_home%/Library/"Application Support"/Windsurf/logs
+    name_pattern: ["*.vscdb", "*.vscdb.backup", "*.db", "*.sqlite", "*.sqlite3", "*.json", "*.jsonl", "*.log", "*.md"]
+    file_type: [f]
+    exclude_path_pattern: ["*/Cache/*", "*/CachedData/*", "*/Code Cache/*", "*/GPUCache/*", "*/blob_storage/*", "*/.git/*", "*/node_modules/*"]
+    max_file_size: 2g
+    ignore_date_range: true
+    exclude_nologin_users: true
+  -
+    description: Collect Windsurf IDE settings, global/workspace storage, file History and logs (Linux).
+    supported_os: [linux]
+    collector: file
+    path: %user_home%/.config/Windsurf/User %user_home%/.config/Windsurf/logs
+    name_pattern: ["*.vscdb", "*.vscdb.backup", "*.db", "*.sqlite", "*.sqlite3", "*.json", "*.jsonl", "*.log", "*.md"]
+    file_type: [f]
+    exclude_path_pattern: ["*/Cache/*", "*/CachedData/*", "*/Code Cache/*", "*/GPUCache/*", "*/blob_storage/*", "*/.git/*", "*/node_modules/*"]
+    max_file_size: 2g
+    ignore_date_range: true
+    exclude_nologin_users: true
+
+# References:
+# https://attack.mitre.org/techniques/T1176/002/

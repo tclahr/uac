@@ -1,0 +1,38 @@
+version: 1.0
+
+artifacts:
+  -
+    description: Collect Zed editor configuration, AGENTS.md instructions, keymap, tasks, and assistant prompts.
+    supported_os: [linux, macos]
+    collector: file
+    path: %user_home%/.config/zed
+    name_pattern: ["*.json", "*.jsonc", "*.md", "*.hbs", "*.toml", "*.yaml", "*.yml", "settings.json", "settings_backup.json", "keymap.json", "tasks.json", "debug.json", "AGENTS.md"]
+    file_type: [f]
+    exclude_path_pattern: ["*/.git/*", "*/node_modules/*"]
+    max_file_size: 1g
+    ignore_date_range: true
+    exclude_nologin_users: true
+  -
+    description: Collect Zed databases, external agents, and logs (Linux).
+    supported_os: [linux]
+    collector: file
+    path: %user_home%/.local/share/zed/db %user_home%/.local/share/zed/logs %user_home%/.local/share/zed/external_agents
+    name_pattern: ["*.sqlite", "*.sqlite-wal", "*.sqlite-shm", "*.db", "*.db-wal", "*.db-shm", "*.json", "*.jsonl", "*.log", "*.md"]
+    file_type: [f]
+    max_file_size: 2g
+    ignore_date_range: true
+    exclude_nologin_users: true
+  -
+    description: Collect Zed databases, external agents, and logs (macOS).
+    supported_os: [macos]
+    collector: file
+    path: %user_home%/Library/"Application Support"/Zed/db %user_home%/Library/"Application Support"/Zed/logs %user_home%/Library/"Application Support"/Zed/external_agents %user_home%/Library/Logs/Zed
+    name_pattern: ["*.sqlite", "*.sqlite-wal", "*.sqlite-shm", "*.db", "*.db-wal", "*.db-shm", "*.json", "*.jsonl", "*.log", "*.md"]
+    file_type: [f]
+    max_file_size: 2g
+    ignore_date_range: true
+    exclude_nologin_users: true
+
+# References:
+# https://zed.dev/docs/configuring-zed
+# https://attack.mitre.org/techniques/T1176/002/
