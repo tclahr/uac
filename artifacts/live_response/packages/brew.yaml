@@ -1,4 +1,4 @@
-version: 2.0
+version: 2.1
 condition: command_exists "brew"
 output_directory: /live_response/packages
 artifacts:
@@ -21,7 +21,13 @@ artifacts:
     command: brew list --cask
     output_file: brew_list_--cask.txt
   -
-    description: Display installed packages including their version numbers.
+    description: Display installed Homebrew formulae and casks with their versions.
+    supported_os: [macos]
+    collector: command
+    command: brew list --versions
+    output_file: brew_list_--versions.txt
+  -
+    description: Display formulae with multiple installed versions.
     supported_os: [macos]
     collector: command
     command: brew list --versions --multiple

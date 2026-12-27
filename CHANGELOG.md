@@ -8,6 +8,8 @@ All notable changes to this project will be documented in this file.
 
 ### Artifacts
 
+- `live_response/packages/brew.yaml`: Added a report listing all installed Homebrew formulae and casks with their versions. The existing report for formulae with multiple versions is unchanged [macos].
+
 ### Removed Artifacts
 
 ### Fixed
