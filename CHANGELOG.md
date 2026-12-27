@@ -14,4 +14,6 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 
+- `--artifacts list` and `uac.log` now report zero when no artifacts match the selected operating system.
+
 ### Tools

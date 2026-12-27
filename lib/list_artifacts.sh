@@ -57,7 +57,8 @@ _list_artifacts()
   }
 
   __la_selected_artifacts=`_get_operating_system_artifact_list "${__la_artifacts_dir}" "${__la_os}"`
-  __la_artifact_count=`echo "${__la_selected_artifacts}" | wc -l`
+  __la_artifact_count=`printf "%s\n" "${__la_selected_artifacts}" \
+    | awk 'NF { count++ } END { print count + 0 }'`
 
   printf "%s\n%s\n%s\n%s\n%s\n%s\n" \
 "--------------------------------------------------------------------------------" \
