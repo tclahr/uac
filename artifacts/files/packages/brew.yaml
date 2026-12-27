@@ -1,0 +1,15 @@
+version: 1.0
+artifacts:
+  -
+    description: Collect Homebrew installation receipts for formulae and casks.
+    supported_os: [macos]
+    collector: file
+    path: /opt/homebrew/Cellar /opt/homebrew/Caskroom /usr/local/Cellar /usr/local/Caskroom
+    path_pattern: ["*/Cellar/*/*/INSTALL_RECEIPT.json", "*/Caskroom/*/.metadata/INSTALL_RECEIPT.json"]
+    max_depth: 3
+    file_type: [f]
+
+# References:
+# https://docs.brew.sh/Installation
+# https://github.com/Homebrew/brew/blob/main/Library/Homebrew/tab/tab.rb
+# https://github.com/Homebrew/brew/blob/main/Library/Homebrew/cask/tab.rb
