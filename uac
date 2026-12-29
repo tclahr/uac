@@ -485,13 +485,12 @@ __ua_artifact_list=`_build_artifact_list "${__ua_artifact_list}" "${__UAC_OPERAT
 __ua_acquisition_start_date=`date "+%a %b %d %H:%M:%S %Y %z"`
 __ua_acquisition_start_date_epoch=`_get_epoch_date`
 
-__ua_collection_progress=0
-__ua_collection_progress_total=`echo "${__ua_artifact_list}" | wc -l | awk '{print $1}'`
-_log_msg INF "${__ua_collection_progress_total} artifact(s) selected"
+# Piping the list directly into the loop can cause a segmentation fault on NetScaler.
+printf "%s\n" "${__ua_artifact_list}" | sed -e '/^$/d' >"${__UAC_TEMP_DATA_DIR}/artifact_list.tmp"
 
-# store artifact list into a file as netscaler raises a segmentation faul in the following situation:
-# echo "${__ua_artifact_list}" | while read __ua_artifact; do .....; done
-echo "${__ua_artifact_list}" | sed -e '/^$/d' >"${__UAC_TEMP_DATA_DIR}/artifact_list.tmp"
+__ua_collection_progress=0
+__ua_collection_progress_total=`awk 'END {print NR}' "${__UAC_TEMP_DATA_DIR}/artifact_list.tmp"`
+_log_msg INF "${__ua_collection_progress_total} artifact(s) selected"
 
 if [ ! -s "${__UAC_TEMP_DATA_DIR}/artifact_list.tmp" ]; then
   printf "%s\n" "No compatible artifacts found for the target operating system."
