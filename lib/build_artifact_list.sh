@@ -19,7 +19,7 @@ _build_artifact_list()
   echo "${__ba_artifact_list}" \
     | while read __ba_item || [ -n "${__ba_item}" ]; do
         if [ -f "${__ba_item}" ] \
-          && { grep -q -E "supported_os:.*all|${__ba_operating_system}" "${__ba_item}" 2>/dev/null || [ "${__UAC_IGNORE_OPERATING_SYSTEM:-false}" = true ]; }; then
+          && { grep -q -E "supported_os:.*(all|${__ba_operating_system})" "${__ba_item}" 2>/dev/null || [ "${__UAC_IGNORE_OPERATING_SYSTEM:-false}" = true ]; }; then
           if grep -q -E "modifier:.*true" "${__ba_item}" 2>/dev/null; then
             ${__UAC_ENABLE_MODIFIERS} && echo "${__ba_item}"
           else
