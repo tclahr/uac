@@ -3,6 +3,7 @@
 
 use strict;
 use Time::Local;
+use POSIX qw(strftime);
 
 sub usage {
     print <<"USAGE";
@@ -36,5 +37,8 @@ my $date = $ARGV[0];
 $date =~ /^((19|20)\d\d)-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])$/ || die ("date_to_epoch.pl: invalid date '$date'\n");
 my $day = int($4);
 my $month = int($3) - 1;
-my $year = int($1) - 1900;
-print(timelocal(0, 0, 0, $day, $month, $year));
+# Pass the full year so that Time::Local does not infer the century.
+my $year = int($1);
+my $epoch = timelocal(0, 0, 0, $day, $month, $year);
+strftime("%Y-%m-%d", localtime($epoch)) eq $date || die ("date_to_epoch.pl: invalid date '$date'\n");
+print($epoch);

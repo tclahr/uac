@@ -72,10 +72,10 @@ __UAC_RUN_AS_NON_ROOT=false
 __UAC_HOSTNAME=""
 __UAC_TEMP_DIR=""
 __UAC_START_DATE=""
-__UAC_START_DATE_DAYS=0
+__UAC_START_DATE_DAYS=""
 __UAC_START_DATE_EPOCH=""
 __UAC_END_DATE=""
-__UAC_END_DATE_DAYS=0
+__UAC_END_DATE_DAYS=""
 __UAC_END_DATE_EPOCH=""
 __UAC_TIMESTAMP=""
 __UAC_CASE_NUMBER=""
@@ -214,12 +214,14 @@ _output_exists "${__UAC_DESTINATION_DIR}/${__UAC_OUTPUT_BASE_NAME}${__UAC_OUTPUT
 # check whether start and end dates are valid
 if [ -n "${__UAC_START_DATE}" ]; then
   __UAC_START_DATE_EPOCH=`_get_epoch_date "${__UAC_START_DATE}"` || _exit_fatal "Invalid date '${__UAC_START_DATE}'."
-  __UAC_START_DATE_DAYS=`_get_days_since_date_until_now "${__UAC_START_DATE}"` || _exit_fatal
+  __UAC_START_DATE_DAYS=`_get_days_since_date_until_now "${__UAC_START_DATE}" "${__UAC_START_DATE_EPOCH}"` || _exit_fatal
 fi
 if [ -n "${__UAC_END_DATE}" ]; then
   __UAC_END_DATE_EPOCH=`_get_epoch_date "${__UAC_END_DATE}"` || _exit_fatal "Invalid date '${__UAC_END_DATE}'."
-  __UAC_END_DATE_DAYS=`_get_days_since_date_until_now "${__UAC_END_DATE}"` || _exit_fatal
-  [ "${__UAC_START_DATE_EPOCH}" -gt "${__UAC_END_DATE_EPOCH}" ] && _exit_fatal "Start date cannot be greater than end date."
+  __UAC_END_DATE_DAYS=`_get_days_since_date_until_now "${__UAC_END_DATE}" "${__UAC_END_DATE_EPOCH}"` || _exit_fatal
+  if [ -n "${__UAC_START_DATE_EPOCH}" ] && [ "${__UAC_START_DATE_EPOCH}" -gt "${__UAC_END_DATE_EPOCH}" ]; then
+    _exit_fatal "Start date cannot be greater than end date."
+  fi
 fi
 
 # test the connectivity to remote sftp server

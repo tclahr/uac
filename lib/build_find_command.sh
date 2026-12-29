@@ -17,8 +17,8 @@
 #   boolean no_group: no group corresponds to file's numeric group ID (optional)
 #   boolean no_user: No user corresponds to file's numeric user ID (optional)
 #   string print0: uses -print0 instead of -print (optional)
-#   integer start_date_days: days (optional)
-#   integer end_date_days: days (optional)
+#   integer start_date_days: elapsed days since the start date, including zero (optional)
+#   integer end_date_days: elapsed days since the end date, including zero (optional)
 #   boolean is_rescursive: add semicolon at the end of the find command (optional)
 # Returns:
 #   string: command line
@@ -53,9 +53,9 @@ _build_find_command()
   shift
   __bf_print0="${1:-false}"
   shift
-  __bf_start_date_days="${1:-0}"
+  __bf_start_date_days="${1:-}"
   shift
-  __bf_end_date_days="${1:-0}"
+  __bf_end_date_days="${1:-}"
   shift
   __bf_is_recursive="${1:-false}"
 
@@ -337,129 +337,86 @@ _build_find_command()
     fi
   fi
 
-  # build -mtime parameter
-  __bf_find_mtime_param=""
-  if ${__UAC_CONF_ENABLE_FIND_MTIME}; then
-    if [ "${__bf_start_date_days}" -gt 0 ]; then
-      if ${__UAC_TOOL_FIND_MTIME_SUPPORT}; then
-        __bf_find_mtime_param="${__bf_find_mtime_param}${__bf_find_mtime_param:+ }-mtime -${__bf_start_date_days}"
-      elif ${__bf_perl_command_exists}; then
-        __bf_find_mtime_param="${__bf_find_mtime_param}${__bf_find_mtime_param:+ }-mtime -${__bf_start_date_days}"
-        __bf_find_tool="find.pl"
-      fi
-    fi
-    if [ "${__bf_end_date_days}" -gt 0 ]; then
-      if ${__UAC_TOOL_FIND_MTIME_SUPPORT}; then
-        __bf_find_mtime_param="${__bf_find_mtime_param}${__bf_find_mtime_param:+ }-mtime +${__bf_end_date_days}"
-      elif ${__bf_perl_command_exists}; then
-        __bf_find_mtime_param="${__bf_find_mtime_param}${__bf_find_mtime_param:+ }-mtime +${__bf_end_date_days}"
-        __bf_find_tool="find.pl"
-      fi
-    fi
-  fi
-
-  # build -atime parameter
-  __bf_find_atime_param=""
-  if ${__UAC_CONF_ENABLE_FIND_ATIME}; then
-    if [ "${__bf_start_date_days}" -gt 0 ]; then
-      if ${__UAC_TOOL_FIND_ATIME_SUPPORT}; then
-        __bf_find_atime_param="${__bf_find_atime_param}${__bf_find_atime_param:+ }-atime -${__bf_start_date_days}"
-      elif ${__bf_perl_command_exists}; then
-        __bf_find_atime_param="${__bf_find_atime_param}${__bf_find_atime_param:+ }-atime -${__bf_start_date_days}"
-        __bf_find_tool="find.pl"
-      fi
-    fi
-    if [ "${__bf_end_date_days}" -gt 0 ]; then
-      if ${__UAC_TOOL_FIND_ATIME_SUPPORT}; then
-        __bf_find_atime_param="${__bf_find_atime_param}${__bf_find_atime_param:+ }-atime +${__bf_end_date_days}"
-      elif ${__bf_perl_command_exists}; then
-        __bf_find_atime_param="${__bf_find_atime_param}${__bf_find_atime_param:+ }-atime +${__bf_end_date_days}"
-        __bf_find_tool="find.pl"
-      fi
-    fi
-  fi
-
-  # build -ctime parameter
-  __bf_find_ctime_param=""
-  if ${__UAC_CONF_ENABLE_FIND_CTIME}; then
-    if [ "${__bf_start_date_days}" -gt 0 ]; then
-      if ${__UAC_TOOL_FIND_CTIME_SUPPORT}; then
-        __bf_find_ctime_param="${__bf_find_ctime_param}${__bf_find_ctime_param:+ }-ctime -${__bf_start_date_days}"
-      elif ${__bf_perl_command_exists}; then
-        __bf_find_ctime_param="${__bf_find_ctime_param}${__bf_find_ctime_param:+ }-ctime -${__bf_start_date_days}"
-        __bf_find_tool="find.pl"
-      fi
-    fi
-    if [ "${__bf_end_date_days}" -gt 0 ]; then
-      if ${__UAC_TOOL_FIND_CTIME_SUPPORT}; then
-        __bf_find_ctime_param="${__bf_find_ctime_param}${__bf_find_ctime_param:+ }-ctime +${__bf_end_date_days}"
-      elif ${__bf_perl_command_exists}; then
-        __bf_find_ctime_param="${__bf_find_ctime_param}${__bf_find_ctime_param:+ }-ctime +${__bf_end_date_days}"
-        __bf_find_tool="find.pl"
-      fi
-    fi
-  fi
-
-  # build -mtime, -atime and -ctime together
-  __bf_find_date_range_param=""
-  if {
-        { [ -n "${__bf_find_mtime_param}" ] && [ -n "${__bf_find_atime_param}" ]; } || \
-        { [ -n "${__bf_find_mtime_param}" ] && [ -n "${__bf_find_ctime_param}" ]; } || \
-        { [ -n "${__bf_find_atime_param}" ] && [ -n "${__bf_find_ctime_param}" ]; } 
-      } && \
-      { ${__UAC_TOOL_FIND_OPERATORS_SUPPORT} || ${__bf_perl_command_exists}; }; then
-      # multiples date range parameters enabled
-    if ${__UAC_TOOL_FIND_OPERATORS_SUPPORT}; then
-      true
-    else
-      __bf_find_tool="find.pl"
-    fi
-    if [ -n "${__bf_find_mtime_param}" ]; then
-      __bf_find_date_range_param="${__bf_find_date_range_param}${__bf_find_date_range_param:+ }\( ${__bf_find_mtime_param} \)"
-    fi
-    if [ -n "${__bf_find_ctime_param}" ]; then
-      if [ -n "${__bf_find_date_range_param}" ]; then
-        __bf_find_date_range_param="${__bf_find_date_range_param}${__bf_find_date_range_param:+ }-o"
-      fi
-      __bf_find_date_range_param="${__bf_find_date_range_param}${__bf_find_date_range_param:+ }\( ${__bf_find_ctime_param} \)"
-    fi
-    if [ -n "${__bf_find_atime_param}" ]; then
-      if [ -n "${__bf_find_date_range_param}" ]; then
-        __bf_find_date_range_param="${__bf_find_date_range_param}${__bf_find_date_range_param:+ }-o"
-      fi
-      __bf_find_date_range_param="${__bf_find_date_range_param}${__bf_find_date_range_param:+ }\( ${__bf_find_atime_param} \)"
-    fi
-    __bf_find_date_range_param="\( ${__bf_find_date_range_param} \)"
-  else
-    # only one date range parameter enabled
-    if [ -n "${__bf_find_mtime_param}" ]; then
-      __bf_find_date_range_param="${__bf_find_mtime_param}"
-    elif [ -n "${__bf_find_ctime_param}" ]; then
-      __bf_find_date_range_param="${__bf_find_ctime_param}"
-    elif [ -n "${__bf_find_atime_param}" ]; then
-      __bf_find_date_range_param="${__bf_find_atime_param}"
-    fi
-  fi
-
-  if [ -n "${__bf_find_params}" ]; then
-    __bf_find_params="${__bf_find_params}${__bf_find_date_range_param:+ }${__bf_find_date_range_param}"
-  else
-    __bf_find_params="${__bf_find_date_range_param}"
-  fi
-  
-  # build -print0 parameter
+  # Select the tool before choosing the date format.
+  __bf_print_param="-print"
   if ${__bf_print0}; then
     if ${__UAC_TOOL_FIND_PRINT0_SUPPORT}; then
-      __bf_find_params="${__bf_find_params}${__bf_find_params:+ }-print0"
+      __bf_print_param="-print0"
     elif ${__bf_perl_command_exists}; then
-      __bf_find_params="${__bf_find_params}${__bf_find_params:+ }-print0"
+      __bf_print_param="-print0"
       __bf_find_tool="find.pl"
-    else
-      __bf_find_params="${__bf_find_params}${__bf_find_params:+ }-print"
     fi
-  else
-    __bf_find_params="${__bf_find_params}${__bf_find_params:+ }-print"
   fi
+
+  # Empty bounds disable filtering. Zero days means today.
+  if [ -n "${__bf_start_date_days}${__bf_end_date_days}" ]; then
+    __bf_date_mode="${__UAC_FIND_DATE_MODE:-days}"
+    if [ "${__bf_date_mode}" = "native" ] && [ "${__bf_find_tool}" = "find.pl" ]; then
+      __bf_date_mode=perl
+    fi
+    case "${__bf_date_mode}" in
+      native)
+        __bf_start_time="${__UAC_FIND_START_TIME}"
+        __bf_end_time="${__UAC_FIND_END_TIME}"
+        ;;
+      perl)
+        __bf_find_tool="find.pl"
+        # Perl lstat returns whole seconds.
+        __bf_start_time="@${__UAC_FIND_START_SECOND}"
+        __bf_end_time="@${__UAC_FIND_END_SECOND}"
+        ;;
+      days)
+        [ "${__bf_start_date_days}" = "0" ] && __bf_start_date_days=1
+        ;;
+    esac
+
+    # Both bounds must match the same timestamp. Any enabled timestamp may match.
+    __bf_first_time=""
+    __bf_other_times=""
+    for __bf_field in m c a; do
+      case "${__bf_field}" in
+        m) ${__UAC_CONF_ENABLE_FIND_MTIME} || continue
+           __bf_supported="${__UAC_TOOL_FIND_MTIME_SUPPORT}" ;;
+        c) ${__UAC_CONF_ENABLE_FIND_CTIME} || continue
+           __bf_supported="${__UAC_TOOL_FIND_CTIME_SUPPORT}" ;;
+        a) ${__UAC_CONF_ENABLE_FIND_ATIME} || continue
+           __bf_supported="${__UAC_TOOL_FIND_ATIME_SUPPORT}" ;;
+      esac
+      __bf_time=""
+      if [ "${__bf_date_mode}" = "days" ]; then
+        if [ "${__bf_supported}" = "false" ]; then
+          ${__bf_perl_command_exists} || continue
+          __bf_find_tool="find.pl"
+        fi
+        if [ -n "${__bf_start_date_days}" ]; then
+          __bf_time="-${__bf_field}time -${__bf_start_date_days}"
+        fi
+        if [ -n "${__bf_end_date_days}" ]; then
+          __bf_time="${__bf_time}${__bf_time:+ }-${__bf_field}time +${__bf_end_date_days}"
+        fi
+      else
+        if [ -n "${__bf_start_date_days}" ]; then
+          __bf_time="-newer${__bf_field}t \"${__bf_start_time}\""
+        fi
+        if [ -n "${__bf_end_date_days}" ]; then
+          __bf_time="${__bf_time}${__bf_time:+ }! -newer${__bf_field}t \"${__bf_end_time}\""
+        fi
+      fi
+      if [ -z "${__bf_first_time}" ]; then
+        __bf_first_time="${__bf_time}"
+      elif ${__UAC_TOOL_FIND_OPERATORS_SUPPORT} || ${__bf_perl_command_exists}; then
+        ${__UAC_TOOL_FIND_OPERATORS_SUPPORT} || __bf_find_tool="find.pl"
+        __bf_other_times="${__bf_other_times} -o \( ${__bf_time} \)"
+      fi
+    done
+    if [ -n "${__bf_other_times}" ]; then
+      __bf_first_time="\( \( ${__bf_first_time} \)${__bf_other_times} \)"
+    fi
+    if [ -n "${__bf_first_time}" ]; then
+      __bf_find_params="${__bf_find_params}${__bf_find_params:+ }${__bf_first_time}"
+    fi
+  fi
+  __bf_find_params="${__bf_find_params}${__bf_find_params:+ }${__bf_print_param}"
 
   if ${__bf_is_recursive}; then
     printf "%s %s %s; " "${__bf_find_tool}" "${__bf_path}" "${__bf_find_params}"
