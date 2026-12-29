@@ -7,6 +7,9 @@ All notable changes to this project will be documented in this file.
 ### Highlights
 
 ### Artifacts
+- `files/applications/ai_tools/aider.yaml`: Added collection of Aider configuration, history files and user directory [linux, macos].
+- `files/applications/ai_tools/windsurf.yaml`: Added collection of Windsurf / Devin Desktop data, settings, logs and Devin extension manifests [linux, macos].
+- `files/applications/ai_tools/zed.yaml`: Added collection of Zed configuration, agent threads, conversations, prompts, databases, external agents and logs [linux, macos].
 
 - `files/packages/brew.yaml`: Added collection of Homebrew installation receipts for formulae and casks in the default Apple Silicon and Intel locations [macos].
 - `live_response/packages/brew.yaml`: Added a report listing all installed Homebrew formulae and casks with their versions. The existing report for formulae with multiple versions is unchanged [macos].
@@ -16,5 +19,6 @@ All notable changes to this project will be documented in this file.
 ### Fixed
 
 - `--artifacts list` and `uac.log` now report zero when no artifacts match the selected operating system.
+- `files/applications/photos.yaml`: Fixed an issue where the Photos database was not collected due to the unquoted space in `Photos Library.photoslibrary` [macos].
 
 ### Tools
