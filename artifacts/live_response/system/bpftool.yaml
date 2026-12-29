@@ -1,35 +1,35 @@
-version: 1.0
+version: 1.1
 condition: command_exists "bpftool"
 output_directory: /live_response/system
 artifacts:
   -
-    description: List loaded eBPF programs.
+    description: List loaded eBPF programs and the paths they are pinned to.
     supported_os: [linux]
     collector: command
-    command: bpftool prog list
+    command: bpftool -f prog list
     output_file: bpftool_prog_list.txt
   -
-    description: Show information of pinned eBPF programs.
+    description: Show information of loaded eBPF programs.
     supported_os: [linux]
     collector: command
-    foreach: ls /sys/fs/bpf | cut -c1-8
-    command: bpftool prog show name "%line%"
+    foreach: bpftool prog list | awk -F":" '/^[0-9]/ {print $1}'
+    command: bpftool prog show id "%line%"
     output_directory: /live_response/system/ebpf/%line%
     output_file: show.txt
   -
     description: Dump xlated eBPF programs.
     supported_os: [linux]
     collector: command
-    foreach: ls /sys/fs/bpf | cut -c1-8
-    command: bpftool prog dump xlated name "%line%"
+    foreach: bpftool prog list | awk -F":" '/^[0-9]/ {print $1}'
+    command: bpftool prog dump xlated id "%line%"
     output_directory: /live_response/system/ebpf/%line%
     output_file: xlated.txt
   -
     description: Dump jited eBPF programs.
     supported_os: [linux]
     collector: command
-    foreach: ls /sys/fs/bpf | cut -c1-8
-    command: bpftool prog dump jited name "%line%"
+    foreach: bpftool prog list | awk -F":" '/^[0-9]/ {print $1}'
+    command: bpftool prog dump jited id "%line%"
     output_directory: /live_response/system/ebpf/%line%
     output_file: jited.txt
 
