@@ -219,7 +219,9 @@ fi
 if [ -n "${__UAC_END_DATE}" ]; then
   __UAC_END_DATE_EPOCH=`_get_epoch_date "${__UAC_END_DATE}"` || _exit_fatal "Invalid date '${__UAC_END_DATE}'."
   __UAC_END_DATE_DAYS=`_get_days_since_date_until_now "${__UAC_END_DATE}"` || _exit_fatal
-  [ "${__UAC_START_DATE_EPOCH}" -gt "${__UAC_END_DATE_EPOCH}" ] && _exit_fatal "Start date cannot be greater than end date."
+  if [ -n "${__UAC_START_DATE_EPOCH}" ] && [ "${__UAC_START_DATE_EPOCH}" -gt "${__UAC_END_DATE_EPOCH}" ]; then
+    _exit_fatal "Start date cannot be greater than end date."
+  fi
 fi
 
 # test the connectivity to remote sftp server

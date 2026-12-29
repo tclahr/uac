@@ -18,6 +18,7 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 
+- Reject invalid calendar dates and avoid a numeric comparison error when only `--end-date` is set.
 - `live_response/system/bpftool.yaml`: Fixed an issue where most eBPF programs were not dumped because pin names, cut to 8 characters, were used as program names. Programs are now dumped by ID, including those that are not pinned [linux].
 - `--artifacts list` and `uac.log` now report zero when no artifacts match the selected operating system.
 - `files/applications/photos.yaml`: Fixed an issue where the Photos database was not collected due to the unquoted space in `Photos Library.photoslibrary` [macos].
