@@ -6,17 +6,17 @@ artifacts:
     supported_os: [linux, macos]
     collector: file
     path: %user_home%/.codeium/windsurf
-    name_pattern: ["*.json", "*.jsonl", "*.pb", "*.db", "*.sqlite", "*.sqlite3", "*.md", "*.txt", "*.yaml", "*.yml", "*.log", "mcp_config.json"]
+    name_pattern: ["*.json", "*.jsonl", "*.pb", "*.db", "*.sqlite", "*.sqlite3", "*.md", "*.txt", "*.yaml", "*.yml", "*.log"]
     file_type: [f]
     exclude_path_pattern: ["*/.git/*", "*/node_modules/*", "*/__pycache__/*"]
     max_file_size: 2g
     ignore_date_range: true
     exclude_nologin_users: true
   -
-    description: Collect Windsurf IDE settings, global/workspace storage, file History and logs (macOS).
+    description: Collect Windsurf / Devin Desktop IDE settings, global/workspace storage, file History and logs (macOS).
     supported_os: [macos]
     collector: file
-    path: %user_home%/Library/"Application Support"/Windsurf/User %user_home%/Library/"Application Support"/Windsurf/logs
+    path: %user_home%/Library/"Application Support"/Windsurf/User %user_home%/Library/"Application Support"/Windsurf/logs %user_home%/Library/"Application Support"/Devin/User %user_home%/Library/"Application Support"/Devin/logs
     name_pattern: ["*.vscdb", "*.vscdb.backup", "*.db", "*.sqlite", "*.sqlite3", "*.json", "*.jsonl", "*.log", "*.md"]
     file_type: [f]
     exclude_path_pattern: ["*/Cache/*", "*/CachedData/*", "*/Code Cache/*", "*/GPUCache/*", "*/blob_storage/*", "*/.git/*", "*/node_modules/*"]
@@ -24,16 +24,27 @@ artifacts:
     ignore_date_range: true
     exclude_nologin_users: true
   -
-    description: Collect Windsurf IDE settings, global/workspace storage, file History and logs (Linux).
+    description: Collect Windsurf / Devin Desktop IDE settings, global/workspace storage, file History and logs (Linux).
     supported_os: [linux]
     collector: file
-    path: %user_home%/.config/Windsurf/User %user_home%/.config/Windsurf/logs
+    path: %user_home%/.config/Windsurf/User %user_home%/.config/Windsurf/logs %user_home%/.config/Devin/User %user_home%/.config/Devin/logs
     name_pattern: ["*.vscdb", "*.vscdb.backup", "*.db", "*.sqlite", "*.sqlite3", "*.json", "*.jsonl", "*.log", "*.md"]
     file_type: [f]
     exclude_path_pattern: ["*/Cache/*", "*/CachedData/*", "*/Code Cache/*", "*/GPUCache/*", "*/blob_storage/*", "*/.git/*", "*/node_modules/*"]
     max_file_size: 2g
     ignore_date_range: true
     exclude_nologin_users: true
+  -
+    description: Collect Devin Desktop (formerly Windsurf) extension manifests.
+    supported_os: [linux, macos]
+    collector: file
+    path: %user_home%/.devin/extensions
+    name_pattern: ["extensions.json", "package.json"]
+    file_type: [f]
+    exclude_path_pattern: ["*/node_modules/*"]
+    ignore_date_range: true
+    exclude_nologin_users: true
 
 # References:
+# https://docs.devin.ai/desktop/devin-desktop-faq
 # https://attack.mitre.org/techniques/T1176/002/
