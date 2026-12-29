@@ -135,7 +135,7 @@ _find_based_collector()
     __fc_start_date_days="${__UAC_START_DATE_DAYS}"
     __fc_end_date_days="${__UAC_END_DATE_DAYS}"
 
-    ${__fc_ignore_date_range} && { __fc_start_date_days="0"; __fc_end_date_days="0"; }
+    ${__fc_ignore_date_range} && { __fc_start_date_days=""; __fc_end_date_days=""; }
   fi
 
   __fc_output_directory=`_sanitize_output_directory "${__fc_output_directory}"`

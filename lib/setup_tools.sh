@@ -1,6 +1,6 @@
 #!/bin/sh
 # SPDX-License-Identifier: Apache-2.0
-# shellcheck disable=SC2006
+# shellcheck disable=SC2003,SC2006
 
 # Setup required tools and parameters.
 # Arguments:
@@ -71,6 +71,46 @@ _setup_tools()
   if find "${__UAC_DIR}/uac" -ctime +1 -print >/dev/null; then
     __UAC_TOOL_FIND_CTIME_SUPPORT=true
   fi
+
+  # -newerXt is a strict comparison. Use the last instant before each local
+  # midnight so the start is inclusive and the end is exclusive.
+  __UAC_FIND_DATE_MODE=days
+  if [ -n "${__UAC_START_DATE_EPOCH:-}${__UAC_END_DATE_EPOCH:-}" ] \
+    && { ${__UAC_CONF_ENABLE_FIND_MTIME} || ${__UAC_CONF_ENABLE_FIND_CTIME} || ${__UAC_CONF_ENABLE_FIND_ATIME}; }; then
+    __UAC_FIND_START_SECOND="${__UAC_START_DATE_EPOCH:+`expr "${__UAC_START_DATE_EPOCH}" - 1`}"
+    __UAC_FIND_END_SECOND="${__UAC_END_DATE_EPOCH:+`expr "${__UAC_END_DATE_EPOCH}" - 1`}"
+
+    _get_find_time()
+    {
+      [ -n "${1}" ] || return 0
+      __ft_utc=`date -u -d "@${1}" "+%Y-%m-%d %H:%M:%S" 2>/dev/null \
+        || date -u -r "${1}" "+%Y-%m-%d %H:%M:%S" 2>/dev/null` || return 1
+      # GNU find accepts nanoseconds. macOS find compares whole seconds with -newerXt.
+      for __ft_suffix in ".999999999 UTC" " UTC"; do
+        __ft_time="${__ft_utc}${__ft_suffix}"
+        set -- "${__UAC_DIR}/uac"
+        ${__UAC_CONF_ENABLE_FIND_MTIME} && set -- "${@}" -newermt "${__ft_time}"
+        ${__UAC_CONF_ENABLE_FIND_CTIME} && set -- "${@}" -newerct "${__ft_time}"
+        ${__UAC_CONF_ENABLE_FIND_ATIME} && set -- "${@}" -newerat "${__ft_time}"
+        if find "${@}" -print >/dev/null 2>&1; then
+          printf "%s\n" "${__ft_time}"
+          return 0
+        fi
+      done
+      return 1
+    }
+
+    if ${__UAC_TOOL_FIND_OPERATORS_SUPPORT} \
+      && __UAC_FIND_START_TIME=`_get_find_time "${__UAC_FIND_START_SECOND}"` \
+      && __UAC_FIND_END_TIME=`_get_find_time "${__UAC_FIND_END_SECOND}"`; then
+      __UAC_FIND_DATE_MODE=native
+    elif command_exists "perl" && command_exists "find.pl"; then
+      __UAC_FIND_DATE_MODE=perl
+    else
+      _log_msg INF "Exact date comparisons are unavailable. Using intervals of 24 hours."
+    fi
+  fi
+
   if find "${__UAC_DIR}/uac" -print0 >/dev/null; then
     __UAC_TOOL_FIND_PRINT0_SUPPORT=true
   fi

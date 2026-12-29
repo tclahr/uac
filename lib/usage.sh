@@ -81,11 +81,11 @@ Collection Arguments:
 
 Filter Arguments:
       --start-date YYYY-MM-DD
-                    Only collects files that were last modified/accessed/changed
-                    after the given date.
+                    Include files modified, accessed or changed at or after
+                    local midnight on the given date.
       --end-date  YYYY-MM-DD
-                    Only collects files that were last modified/accessed/changed
-                    before the given date.
+                    Include files modified, accessed or changed before
+                    local midnight on the given date.
 
 Case Information Arguments:
       --case-number CASE_NUMBER

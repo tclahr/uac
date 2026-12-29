@@ -66,6 +66,9 @@ TESTS
         File's data was last modified N*24 hours ago. See the comments for -atime to understand how rounding
         affects the interpretation of file status change times.
 
+    -newermt \@SECONDS, -newerat \@SECONDS, -newerct \@SECONDS
+        Match modification, access or status change times after the specified Unix timestamp.
+
     -name PATTERN
         File name matches specified glob wildcard pattern (just as with using find).
 
@@ -245,6 +248,11 @@ while (@ARGV) {
         $wanted .= "(!getgrgid(\$gid))";
     } elsif ($arg_option eq "-nouser") {
         $wanted .= "(!getpwuid(\$uid))";
+    } elsif ($arg_option =~ /^-newer([mac])t$/) {
+        my $field = $1 . "time";
+        my $timestamp = shift;
+        ($timestamp =~ /^\@(-?\d+)$/) || die ("find.pl: expected a Unix timestamp for $arg_option\n");
+        $wanted .= "(\$$field > $1)";
     } elsif ($arg_option eq "-atime") {
         my $atime = shift;
         ($atime =~ /^([\+\-]?)(\d+)$/) || die ("find.pl: invalid argument to -atime: $atime\n");
